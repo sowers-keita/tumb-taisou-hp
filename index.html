@@ -223,8 +223,8 @@ mark{color:inherit;background:linear-gradient(#0000 60%,var(--lime) 60%,var(--li
 /* 講師 */
 .teacher .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,6vw,76px);align-items:center}
 .teacher .wrap>*{min-width:0}
-.mono{width:clamp(150px,22vw,260px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center}
-.mono img{width:92%;height:92%;object-fit:contain}
+.face{position:relative;width:clamp(288px,31vw,410px);aspect-ratio:1;justify-self:center}
+.face img{position:absolute;inset:9%;width:82%;height:82%;border-radius:50%;object-fit:cover}
 .role{font-size:14px;font-weight:700;margin-top:14px}
 .teacher h3{font-family:var(--f-ja);font-weight:400;font-size:clamp(36px,5vw,58px);line-height:1.25;margin-block:0 14px}
 .teacher ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
@@ -606,7 +606,7 @@ footer .links a{padding-block:10px}
 
 <section class="teacher tint">
   <div class="wrap">
-    <div class="mono"><img src="logo.png" alt="" width="240" height="240" loading="lazy"></div>
+    <div class="face"><img src="keita.jpg" alt="けいた先生" width="820" height="820" loading="lazy"><svg class="arcs" viewBox="0 0 100 100" aria-hidden="true"><path class="o" d="M9.1 38.3L10.2 35.2L11.4 32.2L12.9 29.3L14.5 26.6L16.4 23.9L18.5 21.5L20.8 19.1L23.2 17.0L25.8 15.1L28.5 13.3L31.4 11.8L34.3 10.5L37.4 9.4L40.5 8.6L43.7 8.0L46.9 7.6L50.1 7.5L53.4 7.6L56.6 8.0L59.8 8.6L62.9 9.5L65.9 10.6L65.9 10.6L63.2 8.5L60.2 6.9L57.0 5.7L53.6 4.7L50.1 4.2L46.6 3.9L43.1 4.0L39.5 4.4L36.1 5.2L32.6 6.3L29.4 7.7L26.2 9.4L23.2 11.4L20.5 13.7L18.0 16.2L15.7 19.0L13.8 21.9L12.1 25.0L10.8 28.2L9.8 31.5L9.2 34.8L9.1 38.3Z"/><path class="p" d="M48.5 92.5L45.7 92.3L42.9 91.9L40.1 91.3L37.4 90.6L34.7 89.7L32.1 88.5L29.6 87.3L27.1 85.8L24.8 84.2L22.6 82.5L20.5 80.6L18.5 78.5L16.7 76.4L15.0 74.1L13.5 71.7L12.1 69.2L10.9 66.7L9.9 64.0L9.0 61.3L8.4 58.6L7.9 55.8L7.6 53.0L7.6 53.0L6.9 55.9L6.8 58.9L6.9 61.9L7.4 64.9L8.1 67.9L9.1 70.8L10.3 73.6L11.8 76.3L13.5 78.9L15.4 81.3L17.6 83.6L19.9 85.7L22.4 87.5L25.0 89.1L27.8 90.5L30.7 91.6L33.6 92.5L36.6 93.1L39.6 93.4L42.6 93.5L45.6 93.2L48.5 92.5Z"/><path class="g" d="M80.6 20.5L82.8 23.0L84.9 25.7L86.7 28.5L88.3 31.5L89.6 34.6L90.7 37.8L91.5 41.0L92.1 44.4L92.4 47.7L92.5 51.1L92.3 54.4L91.8 57.8L91.0 61.1L90.0 64.3L88.8 67.4L87.3 70.4L85.5 73.3L83.6 76.1L81.4 78.6L79.0 81.0L76.5 83.2L73.8 85.2L73.8 85.2L77.1 84.0L80.2 82.3L83.1 80.2L85.8 77.8L88.2 75.1L90.4 72.1L92.3 69.0L93.9 65.7L95.2 62.2L96.1 58.6L96.6 54.9L96.9 51.2L96.7 47.5L96.2 43.8L95.3 40.2L94.1 36.7L92.6 33.4L90.8 30.3L88.6 27.4L86.2 24.7L83.6 22.3L80.6 20.5Z"/></svg></div>
     <div>
       <p class="eyebrow">講師紹介</p>
       <p class="role">代表・アクロバット講師</p>
