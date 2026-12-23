@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>sowers 体操教室｜徳島の子ども体操教室｜「できた！」の数だけ、強くなる。</title>
+<meta name="claude:search" content="徳島の子ども体操教室のホームページ。レッスン動画をふんだんに使い、クラス紹介・教室ごとの曜日と会場・無料体験の流れ・よくある質問を載せたスマホ向けの1ページサイト。白をベースに、ロゴのライム・ピンク・オレンジを大きく使った明るいデザイン。">
 <meta name="description" content="徳島県内6か所（論田・北島・吉野川・阿南・小松島・上板）で開催する子ども向け体操教室。エアトランポリンで、前転・側転・倒立・バク転まで楽しく安全にステップアップ。どの教室でも振替OK。無料体験は公式LINEから。">
 <meta property="og:title" content="sowers 体操教室｜「できた！」の数だけ、強くなる。">
 <meta property="og:description" content="跳んで、回って、夢中になる。徳島県内6教室・どの教室でも振替OK。無料体験受付中。">
@@ -13,285 +14,333 @@
 <meta property="og:url" content="https://tumb-taisou-hp.vercel.app/">
 <link rel="canonical" href="https://tumb-taisou-hp.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e0f0c">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="logo.png">
+<link rel="preload" as="image" href="cart.jpg">
+<link rel="preload" as="image" href="girl.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Archivo:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
 <!--
   要確認（確定次第差し替え）
   ・論田／上板のクラス時間（現行HPの表記を掲載中。マスタ上は要確認）
-  ・小松島／上板の月謝、全教室の入会金（ページでは「LINEでご案内」）
+  ・月謝はHPに載せない運用（2026-06-27 木原ルール）→ 全教室「LINEで確認」に統一
   ・北島・吉野川・小松島・上板の公式LINE（現在は全ボタン 論田の公式LINE lin.ee/Q6KsIKI に誘導）
-  ・映像は2026-07-04のレッスン素材（顔はぼかし処理済み）
+  ・映像は2026-07-04のレッスン素材と、木原さん提供の IMG_7279（顔はぼかし処理済み）
 -->
 <style>
+/* 色はロゴから：ライム・ピンク・オレンジの順でくり返す */
 :root{
-  --ink:#0e0f0c;        /* near-black */
-  --ink-2:#1a1c17;
-  --line:#2c2f27;
-  --paper:#f4f2ec;      /* off-white */
-  --paper-2:#e9e6dd;
-  --paper-ink:#151612;
-  --mute:#a3a79a;
-  --mute-2:#5f6357;
-  --lime:#c8f03c;       /* accent */
-  --lime-ink:#4c7a00;   /* accent on paper (text) */
-  --pink:#f39bc4;       /* from logo */
-  --orange:#f7a43a;     /* from logo */
-  --line-green:#06c755;
-  --f-ja:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;
-  --f-latin:"Anton","Archivo","Helvetica Neue",Arial,sans-serif;
+  --ink:#17210b; --sub:#535e47; --line:#dfe6cf; --bg:#fff; --tint:#f5fbe3;
+  --lime:#c8f03c; --pink:#ffa6cd; --orange:#ffb638; --yellow:#ffe15c; --leaf:#437600; --line-green:#06c755;
+  --f-num:"Anton","Archivo","Helvetica Neue",Arial,sans-serif;
   --f-sub:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-ja:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
-  color-scheme:light;
+  color-scheme:light;padding:0;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--paper-ink);font-family:var(--f-body);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
 .page{overflow-x:clip}
 img,video{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 h1,h2,h3{margin:0;text-wrap:balance;word-break:auto-phrase}
-p{margin:0}
-.eyebrow{font-family:var(--f-body);font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--lime-ink)}
-.dark .eyebrow{color:var(--lime)}
-
-/* top bar */
-.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top,0px));transition:background .3s,backdrop-filter .3s}
-.bar.solid{background:rgba(14,15,12,.82);backdrop-filter:blur(10px)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
-.brand img{width:40px;height:40px;border-radius:50%;background:#fff;padding:2px}
-.brand b{font-family:var(--f-sub);font-weight:800;font-size:15px;letter-spacing:.02em;line-height:1.1}
-.brand small{display:block;font-family:var(--f-body);font-weight:700;font-size:11px;opacity:.75;letter-spacing:.05em}
-.bar nav{display:flex;gap:4px;align-items:center}
-.bar nav a.n{color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;opacity:.85}
-.bar nav a.n:hover{opacity:1;background:rgba(255,255,255,.1)}
-.bar .mini{background:var(--lime);color:var(--ink);font-weight:900;font-size:13px;padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate;background:var(--ink);color:#fff}
-.reel{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;z-index:-2}
-.reel .col{position:relative;overflow:hidden;background:#000}
-.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
-.reel video.off{opacity:0}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,12,.6) 0%,rgba(14,15,12,.2) 25%,rgba(14,15,12,.55) 55%,rgba(14,15,12,.95) 88%,var(--ink) 100%),linear-gradient(90deg,rgba(14,15,12,.55),transparent 60%)}
-.arc{position:absolute;z-index:-1;pointer-events:none;inset:auto -10% 8% -10%;height:60%}
-.arc path{fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 14;opacity:.75}
-.hero-in{padding-block:140px 44px;display:grid;gap:18px}
-.wordmark{font-family:var(--f-latin);font-weight:400;line-height:.9;letter-spacing:.005em;font-size:clamp(60px,9.5vw,150px);text-transform:uppercase}
-.hero .eyebrow{color:var(--lime)}
-.wordmark .o{color:transparent;-webkit-text-stroke:2px #fff}
-.wordmark .l{color:var(--lime)}
-.catch{font-family:var(--f-body);font-weight:900;font-size:clamp(26px,4.4vw,52px);line-height:1.25;letter-spacing:.02em}
-.catch mark{background:none;color:var(--lime);white-space:nowrap}
-.lead{max-width:30em;font-size:clamp(15px,1.6vw,18px);color:#e8eae1}
-.facts{display:flex;flex-wrap:wrap;gap:0;border:1px solid rgba(255,255,255,.28);border-radius:14px;overflow:hidden;width:fit-content;max-width:100%;background:rgba(14,15,12,.5);backdrop-filter:blur(6px)}
-.facts span{padding:10px 16px;font-weight:900;font-size:14px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.18)}
-.facts span:last-child{border-right:0}
-.facts b{color:var(--lime)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:900;text-decoration:none;font-size:16px;transition:transform .15s ease,box-shadow .15s}
+p{margin:0;line-break:strict}
+.lead,.head p,.rail figcaption,.catch{word-break:auto-phrase}
+section{padding-block:clamp(68px,9vw,120px)}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:20px}
+.tint{background:var(--tint)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px;letter-spacing:.06em;color:var(--leaf);line-height:1.4}
+.eyebrow::before{content:"";width:34px;height:10px;flex:none;background:radial-gradient(circle at 5px 5px,var(--lime) 5px,#0000 5.5px),radial-gradient(circle at 17px 5px,var(--pink) 5px,#0000 5.5px),radial-gradient(circle at 29px 5px,var(--orange) 5px,#0000 5.5px)}
+.head{display:grid;gap:12px;margin-bottom:clamp(28px,4vw,48px)}
+.head h2,.about h2{font-weight:900;font-size:clamp(29px,4.4vw,50px);line-height:1.32;letter-spacing:.01em}
+.head p:not(.eyebrow){color:var(--sub);max-width:40em}
+mark{color:inherit;background:linear-gradient(#0000 60%,var(--lime) 60%,var(--lime) 94%,#0000 94%)}
+/* 動画の上に重ねても読める、白フチの大きな英字 */
+.big{font-family:var(--f-num);font-weight:400;text-transform:uppercase;line-height:.98;isolation:isolate}
+.w{position:relative;display:inline-block;white-space:nowrap}
+.w::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;color:#fff;text-shadow:0.092em 0.000em #fff,0.091em 0.011em #fff,0.089em 0.022em #fff,0.086em 0.033em #fff,0.081em 0.043em #fff,0.076em 0.052em #fff,0.069em 0.061em #fff,0.061em 0.069em #fff,0.052em 0.076em #fff,0.043em 0.081em #fff,0.033em 0.086em #fff,0.022em 0.089em #fff,0.011em 0.091em #fff,-0.000em 0.092em #fff,-0.011em 0.091em #fff,-0.022em 0.089em #fff,-0.033em 0.086em #fff,-0.043em 0.081em #fff,-0.052em 0.076em #fff,-0.061em 0.069em #fff,-0.069em 0.061em #fff,-0.076em 0.052em #fff,-0.081em 0.043em #fff,-0.086em 0.033em #fff,-0.089em 0.022em #fff,-0.091em 0.011em #fff,-0.092em -0.000em #fff,-0.091em -0.011em #fff,-0.089em -0.022em #fff,-0.086em -0.033em #fff,-0.081em -0.043em #fff,-0.076em -0.052em #fff,-0.069em -0.061em #fff,-0.061em -0.069em #fff,-0.052em -0.076em #fff,-0.043em -0.081em #fff,-0.033em -0.086em #fff,-0.022em -0.089em #fff,-0.011em -0.091em #fff,-0.000em -0.092em #fff,0.011em -0.091em #fff,0.022em -0.089em #fff,0.033em -0.086em #fff,0.043em -0.081em #fff,0.052em -0.076em #fff,0.061em -0.069em #fff,0.069em -0.061em #fff,0.076em -0.052em #fff,0.081em -0.043em #fff,0.086em -0.033em #fff,0.089em -0.022em #fff,0.091em -0.011em #fff,0.048em 0.013em #fff,0.035em 0.035em #fff,0.013em 0.048em #fff,-0.013em 0.048em #fff,-0.035em 0.035em #fff,-0.048em 0.013em #fff,-0.048em -0.013em #fff,-0.035em -0.035em #fff,-0.013em -0.048em #fff,0.013em -0.048em #fff,0.035em -0.035em #fff,0.048em -0.013em #fff}
+.w i{font-style:normal}
+.w i.p{color:var(--pink)}.w i.o{color:var(--orange)}.w i.l{color:#a6d613}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 28px;border-radius:999px;font-weight:900;font-size:17px;line-height:1.3;text-decoration:none;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn-line{background:var(--line-green);color:#fff;box-shadow:0 10px 30px -10px var(--line-green)}
-.btn-ghost{border:1.5px solid rgba(255,255,255,.65);color:#fff}
-.btn-dark{background:var(--ink);color:#fff}
-.btn svg{width:22px;height:22px;flex:none}
-.scroll-cue{position:absolute;right:20px;bottom:28px;font-family:var(--f-sub);font-size:11px;letter-spacing:.3em;writing-mode:vertical-rl;color:#fff;opacity:.7}
-.scroll-cue::after{content:"";display:block;width:1px;height:48px;background:#fff;margin:10px auto 0;animation:cue 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.btn svg{width:23px;height:23px;flex:none}
+.btn-line{background:var(--line-green);color:#fff;box-shadow:0 12px 26px -12px rgba(6,150,65,.75)}
+.btn-sub{border:2px solid var(--ink);background:#fff;color:var(--ink)}
+/* ロゴの筆あとの弧 */
+.arcs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.arcs .o{fill:var(--a1,var(--orange))}.arcs .p{fill:var(--a2,var(--pink))}.arcs .g{fill:var(--a3,#a6d613)}
 
-/* ticker */
-.ticker{background:var(--lime);color:var(--ink);overflow:hidden;border-block:2px solid var(--ink)}
-.ticker .track{display:flex;width:max-content;animation:tick 30s linear infinite}
-.ticker span{font-family:var(--f-latin);font-size:clamp(18px,2.4vw,26px);padding:10px 22px;white-space:nowrap;text-transform:uppercase}
-.ticker span::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin-left:44px;vertical-align:middle}
+/* ヘッダー */
+.bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:box-shadow .3s}
+.bar.solid{box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;line-height:1.25}
+.brand img{width:42px;height:42px}
+.brand b{font-family:var(--f-sub),var(--f-body);font-weight:900;font-size:16px;white-space:nowrap}
+.brand small{display:block;font-weight:700;font-size:12px;color:var(--sub)}
+.bar nav{display:flex;gap:2px;align-items:center}
+.bar nav a.n{text-decoration:none;font-size:14px;font-weight:700;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.bar nav a.n:hover{background:var(--tint)}
+.bar .mini{background:var(--lime);font-weight:900;font-size:14px;line-height:1.2;padding:12px 18px;border-radius:999px;text-decoration:none;white-space:nowrap;margin-left:6px}
+
+/* ファーストビュー */
+.hero{position:relative;padding:calc(58px + env(safe-area-inset-top,0px)) 0 0;overflow:hidden;overflow:clip}
+.wall{position:relative;--wh:clamp(236px,calc(100svh - 418px),470px);height:var(--wh)}
+.reel{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;clip-path:ellipse(120% 100% at 40% 0)}
+.reel .col{position:relative;overflow:hidden;background:var(--tint)}
+.reel .col:nth-child(3){display:none}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+.reel video.off{opacity:0}
+.wall .d{display:none}
+.hero-in{position:relative;display:grid;gap:14px;padding-block:0 40px;margin-top:-70px}
+.hero h1{position:relative;font-weight:inherit;font-size:inherit}
+.wordmark{display:block;font-size:clamp(56px,18.4vw,120px);letter-spacing:.005em;margin-left:-.02em}
+.hero h1 .eyebrow{position:absolute;right:0;bottom:.9em}
+.catch{font-weight:900;font-size:clamp(25px,7vw,50px);line-height:1.38;letter-spacing:.01em}
+.catch span{white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none}
+.facts li{text-align:center;font-size:13px;font-weight:700;line-height:1.5;color:var(--sub);white-space:nowrap}
+.facts li+li{border-left:1px solid var(--line)}
+.facts b{display:block;font-weight:900;font-size:17px;color:var(--ink)}
+.facts b em{font-style:normal;font-family:var(--f-num);font-weight:400;font-size:25px;line-height:1;margin-right:1px;vertical-align:-2px}
+.lead{max-width:32em;font-size:clamp(15px,1.5vw,18px)}
+
+/* 帯 */
+.ticker{background:var(--lime);overflow:hidden}
+.ticker .track{display:flex;width:max-content;animation:tick 32s linear infinite}
+.ticker span{font-family:var(--f-num);font-size:clamp(21px,2.4vw,30px);line-height:1.4;padding:9px 20px;white-space:nowrap;text-transform:uppercase}
+.ticker span::after{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;margin-left:40px;vertical-align:.12em}
 @keyframes tick{to{transform:translateX(-50%)}}
 
-section{padding-block:clamp(72px,10vw,130px)}
-.dark{background:var(--ink);color:#fff}
-.sec-head{display:grid;gap:12px;margin-bottom:clamp(30px,4vw,52px)}
-.sec-head h2{font-family:var(--f-body);font-weight:900;font-size:clamp(28px,4.4vw,50px);line-height:1.3}
-.sec-head p{color:var(--mute-2);max-width:40em}
-.dark .sec-head p{color:var(--mute)}
+/* 教室について */
+.about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(34px,6vw,84px);align-items:center}
+.about .wrap>*{min-width:0}
+.about .body{display:grid;gap:18px}
+.about .body p:not(.eyebrow){max-width:34em}
+.pics{position:relative;padding:0 0 clamp(118px,13vw,150px)}
+.pics figure{margin:0;overflow:hidden}
+.pics .a{border-radius:26px;aspect-ratio:1034/926}
+.pics .a img{width:100%;height:100%;object-fit:cover}
+.pics .b{position:absolute;right:16px;bottom:0;width:39%;aspect-ratio:3/4;border-radius:22px;border:6px solid #fff}
+.pics .b video{width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;left:16px;bottom:30px;width:124px;height:124px;border-radius:50%;background:var(--yellow);display:grid;place-content:center;text-align:center;font-weight:900;font-size:14px;line-height:1.4;transform:rotate(-9deg)}
+.stamp b{display:block;font-family:var(--f-ja);font-weight:400;font-size:29px;line-height:1.15}
 
-/* intro */
-.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,80px);align-items:center}
-.intro > *{min-width:0}
-.intro h2{font-family:var(--f-body);font-weight:900;font-size:clamp(30px,4.8vw,56px);line-height:1.25}
-.intro h2 .u{background:linear-gradient(transparent 62%,var(--lime) 62%)}
-.intro .body{display:grid;gap:18px}
-.intro .body p{max-width:34em}
-.stack{position:relative;aspect-ratio:4/5}
-.stack figure{position:absolute;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(21,22,18,.55)}
-.stack img{width:100%;height:100%;object-fit:cover}
-.stack .a{inset:0 22% 30% 0}
-.stack .b{inset:38% 0 0 30%;border:6px solid var(--paper)}
-.stack .stamp{position:absolute;left:-6px;bottom:6%;z-index:2;width:118px;height:118px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;text-align:center;font-weight:900;font-size:14px;line-height:1.35;transform:rotate(-10deg)}
-.stack .stamp b{display:block;font-family:var(--f-ja);font-weight:400;font-size:26px;line-height:1;color:#fff}
+/* JUMP / ROLL / CHALLENGE */
+.chapter{position:relative;padding:0;background:var(--c);overflow:hidden}
+.chapter .film{position:relative;height:var(--fh)}
+.chapter .film>div{position:absolute;inset:0;overflow:hidden;clip-path:ellipse(120% 100% at 40% 0)}
+.chapter .film video{width:100%;height:100%;object-fit:cover}
+.chapter .arcs{--a1:#fff;--a2:#fff;--a3:#fff}
+.chapter.r .film{transform:scaleX(-1)}
+.chapter.r .film video{transform:scaleX(-1)}
+.chapter{--fh:max(380px,min(118vw,64svh));--ws:clamp(92px,26.6vw,150px)}
+.chapter.long{--ws:clamp(64px,20.4vw,112px)}
+.chapter .in{position:relative;display:grid;gap:12px;padding-block:0 64px;margin-top:calc(var(--ws)*-1.04)}
+.chapter .word{font-size:var(--ws);line-height:.98;margin-left:-.02em}
+.chapter h3{font-weight:900;font-size:clamp(24px,3vw,36px);line-height:1.4}
+.chapter .txt{max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips span{font-size:14px;font-weight:900;line-height:1.4;padding:7px 15px;border-radius:999px;background:#fff}
+.chapter .frame{position:absolute;z-index:1;right:18px;width:min(31vw,150px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:5px solid #fff;transform:rotate(4deg);background:#fff}
+.chapter .frame video{width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.word .w{transform-origin:50% 100%}
+.word.go .w{animation:bounce .95s cubic-bezier(.3,.6,.4,1) both}
+@keyframes bounce{0%{transform:translateY(-70%)}42%{transform:translateY(0) scaleY(.86)}62%{transform:translateY(-16%) scaleY(1.03)}80%{transform:translateY(0) scaleY(.96)}100%{transform:none}}
 
-/* motion chapters */
-.chapter{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate;background:var(--ink);color:#fff;padding-block:80px}
-.chapter video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.chapter::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,12,.9) 0%,rgba(14,15,12,.55) 45%,rgba(14,15,12,.1) 100%)}
-.chapter.r::before{background:linear-gradient(270deg,rgba(14,15,12,.9) 0%,rgba(14,15,12,.55) 45%,rgba(14,15,12,.1) 100%)}
-.chapter .in{display:grid;gap:16px;max-width:560px}
-.chapter.r .in{margin-left:auto;text-align:right;justify-items:end}
-.chapter .no{font-family:var(--f-sub);font-weight:800;letter-spacing:.24em;font-size:13px;color:var(--lime)}
-.chapter .word{font-family:var(--f-latin);font-weight:400;font-size:clamp(76px,15vw,220px);line-height:.82;text-transform:uppercase;letter-spacing:.01em}
-.chapter .word span{display:inline-block;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
-.chapter .word.pre span{transform:translateY(40%);opacity:0}
-.chapter .word.long{font-size:clamp(52px,10.5vw,170px)}
-.chapter h3{font-weight:900;font-size:clamp(22px,2.8vw,30px);line-height:1.4}
-.chapter p{color:#dfe2d6;max-width:28em}
-.chapter .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chapter.r .chips{justify-content:flex-end}
-.chapter .chips span{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(14,15,12,.4)}
-.chapter .frame{position:absolute;right:max(20px,calc((100vw - 1180px)/2 + 20px));bottom:40px;width:min(230px,34vw);aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:3px solid var(--lime);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);z-index:1}
-.chapter.r .frame{right:auto;left:max(20px,calc((100vw - 1180px)/2 + 20px))}
-.chapter .frame video{width:100%;height:100%;object-fit:cover}
+/* 成長ストーリー */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(248px,62vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 20px;margin-inline:-20px;scrollbar-width:thin;scrollbar-color:var(--lime) #0000}
+.rail figure{margin:0;min-width:0;scroll-snap-align:start;display:grid;gap:12px;align-content:start}
+.clip{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/15;background:var(--tint)}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clip .step{position:absolute;left:0;top:0;font-family:var(--f-num);font-size:19px;line-height:1.3;background:var(--k,var(--lime));padding:7px 16px 8px 15px;border-radius:0 0 18px 0}
+.rail figcaption b{display:block;font-weight:900;font-size:17px;line-height:1.5}
+.rail figcaption span{font-size:14px;color:var(--sub)}
+.rail-hint{margin-top:4px;font-size:13px;color:var(--sub)}
+.growth .wrap{position:relative}
+.pn{display:none;position:absolute;right:20px;top:64px;gap:10px}
+.pn button{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:900 20px/1 var(--f-body);color:inherit;cursor:pointer}
+.pn button:hover{background:var(--lime)}
 
-/* growth story (horizontal) */
-.growth .rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(250px,64vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin-inline:-20px;scrollbar-width:thin}
-.growth figure{margin:0;scroll-snap-align:start;display:grid;gap:12px}
-.growth .clip{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:#000}
-.growth video{width:100%;height:100%;object-fit:cover}
-.growth .step{position:absolute;left:12px;top:12px;font-family:var(--f-latin);font-size:15px;background:var(--lime);color:var(--ink);padding:3px 10px;border-radius:999px;letter-spacing:.04em}
-.growth figcaption b{display:block;font-weight:900;font-size:16px}
-.growth figcaption span{font-size:13px;color:var(--mute)}
-.rail-hint{margin-top:6px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
-.rail-hint::before{content:"";width:28px;height:1px;background:currentColor}
+/* 大切にしていること */
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,48px)}
+.point{min-width:0;display:grid;gap:10px;align-content:start}
+.point svg{width:96px;height:72px}
+.point h3{font-weight:900;font-size:21px;line-height:1.5}
+.point p{color:var(--sub)}
 
-/* points */
-.points{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--paper-ink)}
-.point{min-width:0;padding:28px 24px 30px 0;display:grid;gap:10px;align-content:start;border-bottom:1px solid #d6d2c6}
-.point + .point{padding-left:24px;border-left:1px solid #d6d2c6}
-.point .num{font-family:var(--f-latin);font-size:46px;line-height:1;color:var(--lime-ink)}
-.point h3{font-weight:900;font-size:20px;line-height:1.45}
-.point p{color:var(--mute-2);font-size:15px}
+/* クラス */
+.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cls{min-width:0;background:#fff;border-radius:26px;padding:26px 24px 28px;display:grid;gap:10px;align-content:start}
+.cls .age{display:grid;place-content:center;justify-items:center;width:116px;height:116px;border-radius:50%;background:var(--k);font-weight:900;font-size:15px;line-height:1.25;margin-bottom:6px}
+.cls .age b{font-family:var(--f-num);font-weight:400;font-size:46px;line-height:1}
+.cls .age b.j{font-family:var(--f-ja);font-size:25px;line-height:1.3}
+.cls .tag{font-weight:900;font-size:14px;color:var(--leaf);line-height:1.5}
+.cls h3{font-weight:900;font-size:24px;line-height:1.4}
+.cls p{color:var(--sub)}
 
-/* classes */
-.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cls{min-width:0;background:#fff;border-radius:22px;padding:26px 24px;display:grid;gap:12px;align-content:start;border:1px solid #e1ddd2}
-.cls .tag{font-weight:900;font-size:13px;letter-spacing:.08em;color:var(--lime-ink)}
-.cls h3{font-weight:900;font-size:22px}
-.cls .age{display:inline-block;width:fit-content;font-weight:900;font-size:13px;background:var(--ink);color:var(--lime);padding:4px 12px;border-radius:999px}
-.cls p{color:var(--mute-2);font-size:15px}
-.cls.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
-.cls.hot p{color:var(--mute)}
-.cls.hot .tag{color:var(--lime)}
-.cls.hot .age{background:var(--lime);color:var(--ink)}
-
-/* finder */
-.finder .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.finder .tabs button{font:inherit;font-weight:900;font-size:15px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:#fff;cursor:pointer}
-.finder .tabs button small{font-weight:700;font-size:12px;color:var(--mute);margin-left:6px}
-.finder .tabs button[aria-selected="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
-.finder .tabs button[aria-selected="true"] small{color:var(--ink)}
-.room{display:none;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+/* 教室を探す */
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px}
+.tabs button{font:inherit;color:inherit;cursor:pointer;min-width:0;min-height:78px;padding:9px 4px 10px;border-radius:18px;border:2px solid var(--line);background:#fff;display:grid;justify-items:center;align-content:center;gap:2px;font-weight:900;font-size:15px;line-height:1.35}
+.tabs button small{font-family:var(--f-ja);font-weight:400;font-size:22px;line-height:1.2;order:-1}
+.tabs button[aria-selected="true"]{background:var(--lime);border-color:var(--ink)}
+.room{display:none;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
 .room.on{display:grid}
-.room > *{min-width:0}
-.room .info{background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:16px;align-content:start}
-.room .title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.room h3{font-weight:900;font-size:clamp(22px,2.6vw,28px);line-height:1.35}
-.room .day{font-family:var(--f-ja);font-size:24px;color:var(--lime);line-height:1}
-.room .addr{color:var(--mute);font-size:14px}
-.slots{display:grid;gap:0}
-.slot{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;align-items:center;padding:12px 0;border-top:1px dashed var(--line)}
-.slot .t{font-family:var(--f-sub);font-weight:800;font-size:clamp(19px,2.4vw,24px);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.room>*{min-width:0}
+.info{background:var(--tint);border-radius:26px;padding:24px;display:grid;gap:14px;align-content:start}
+.title{display:flex;align-items:center;gap:14px}
+.day{flex:none;width:66px;height:66px;border-radius:50%;background:var(--lime);display:grid;place-content:center;text-align:center;font-weight:900;font-size:13px;line-height:1.1}
+.day b{display:block;font-family:var(--f-ja);font-weight:400;font-size:27px;line-height:1.1}
+.room h3{font-weight:900;font-size:clamp(21px,2.5vw,28px);line-height:1.4}
+.addr{font-size:15px;line-height:1.7}
+.slot{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;padding:11px 0;border-top:1px solid #d9e4bd}
+.slot .t{font-family:var(--f-sub);font-weight:800;font-size:23px;line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:-.01em;min-width:6.1em}
 .slot .n{font-weight:900}
-.room .fee{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding-top:14px;border-top:1px solid var(--line)}
-.room .fee b{font-family:var(--f-sub);font-weight:800;font-size:26px}
-.room .fee span{font-size:13px;color:var(--mute)}
-.mapbox{position:relative;min-height:300px;border-radius:22px;overflow:hidden;background:#222}
-.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.2)}
-.swap{margin-top:22px;display:flex;gap:14px;align-items:center;padding:18px 22px;border-radius:18px;background:color-mix(in srgb,var(--lime) 14%,var(--ink));border:1px solid color-mix(in srgb,var(--lime) 40%,var(--line))}
-.swap svg{width:30px;height:30px;color:var(--lime);flex:none}
-.swap b{color:var(--lime)}
+.fee{display:grid;gap:10px;padding-top:14px;border-top:1px solid #d9e4bd}
+.fee .when{font-weight:700;font-size:15px;line-height:1.6}
+.fee .ask{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 16px;border-radius:999px;background:#fff;border:2px solid var(--line-green);font-weight:900;font-size:15px;line-height:1.4;text-decoration:none}
+.mapbox{position:relative;min-height:300px;border-radius:26px;overflow:hidden;background:#e3f0f6}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.maplink{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;padding:20px;text-align:center;text-decoration:none;font-size:15px;line-height:1.6}
+.maplink svg{width:44px;height:44px;color:#e84f7f}
+.maplink b{margin-top:8px;padding:9px 20px;border-radius:999px;background:#fff;font-size:15px}
+.swap{margin-top:18px;display:flex;gap:16px;align-items:center;padding:20px 24px;border-radius:26px;background:var(--yellow)}
+.swap svg{width:38px;height:38px;flex:none}
+.swap b{display:block;font-size:18px;line-height:1.5}
+.away{margin-top:34px}
+.away-h{font-weight:900;margin-bottom:6px}
+.away-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+.away-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:14px 0;border-top:2px solid var(--ink);text-decoration:none;line-height:1.5}
+.away-list a b{font-weight:900}
+.away-list a span{font-size:14px;color:var(--sub);grid-row:2}
+.away-list a::after{content:"→";font-weight:900;font-size:20px;grid-row:1/3;grid-column:2;transition:transform .2s}
+.away-list a:hover::after{transform:translateX(5px)}
 
-/* teacher */
-.teacher{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,5vw,60px);align-items:center}
-.teacher > *{min-width:0}
-.mono{width:clamp(140px,20vw,220px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;border:3px solid var(--paper-ink)}
-.mono img{width:84%;height:84%;object-fit:contain}
-.teacher .role{font-size:13px;color:var(--mute-2)}
-.teacher h3{font-family:var(--f-ja);font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1.2;margin-block:6px 16px}
-.teacher ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.teacher li{padding-left:22px;position:relative}
-.teacher li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:10px;border-radius:50%;background:var(--lime-ink)}
-.teacher .note{margin-top:16px;color:var(--mute-2);font-size:14px}
+/* 講師 */
+.teacher .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,6vw,76px);align-items:center}
+.teacher .wrap>*{min-width:0}
+.mono{width:clamp(150px,22vw,260px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center}
+.mono img{width:92%;height:92%;object-fit:contain}
+.role{font-size:14px;font-weight:700;margin-top:14px}
+.teacher h3{font-family:var(--f-ja);font-weight:400;font-size:clamp(36px,5vw,58px);line-height:1.25;margin-block:0 14px}
+.teacher ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.teacher li{padding-left:24px;position:relative;line-height:1.7}
+.teacher li::before{content:"";position:absolute;left:0;top:.52em;width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.teacher li:nth-child(1)::before{background:#a6d613}.teacher li:nth-child(3)::before{background:var(--orange)}
+.note{margin-top:16px;font-size:14px;color:var(--sub)}
 
-/* faq */
-.faq{display:grid;gap:0;max-width:860px;border-top:2px solid var(--paper-ink)}
-.faq details{border-bottom:1px solid #d6d2c6}
-.faq summary{cursor:pointer;list-style:none;padding:20px 52px 20px 0;font-weight:900;font-size:17px;position:relative}
+/* 体験の流れ */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+.flow li{min-width:0;display:grid;gap:12px;align-content:start;position:relative}
+.fn{width:72px;height:72px;border-radius:50%;background:var(--k);display:grid;place-items:center;font-family:var(--f-num);font-size:36px;line-height:1;position:relative;z-index:1}
+.flow{--g:clamp(22px,3.4vw,48px)}
+.flow li+li::before{content:"";position:absolute;top:35px;left:calc(84px - 100% - var(--g));right:calc(100% + 12px);border-top:3px dotted var(--ink);opacity:.35}
+.flow h3{font-weight:900;font-size:21px;line-height:1.5}
+.flow p{color:var(--sub)}
+.flow-cta{margin-top:34px;display:flex;justify-content:center}
+
+/* よくある質問 */
+.faq{max-width:880px;border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:19px 52px 19px 0;font-weight:900;font-size:17px;line-height:1.6;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--f-sub);font-weight:800;font-size:26px;color:var(--lime-ink)}
-.faq details[open] summary::after{content:"–"}
-.faq details p{padding:0 0 22px;color:var(--mute-2);font-size:15px;max-width:44em}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:linear-gradient(var(--ink),var(--ink)) center/14px 3px no-repeat,linear-gradient(var(--ink),var(--ink)) center/3px 14px no-repeat,var(--lime)}
+.faq details[open] summary::after{background:linear-gradient(var(--ink),var(--ink)) center/14px 3px no-repeat,var(--lime)}
+.faq details p{padding:0 0 22px;color:var(--sub);max-width:44em}
 
-/* final */
-.final{position:relative;overflow:hidden;isolation:isolate;text-align:center;background:var(--ink);color:#fff;padding-block:clamp(100px,14vw,170px)}
-.final video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.final::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink),rgba(14,15,12,.6) 30%,rgba(14,15,12,.6) 70%,var(--ink))}
-.final .in{display:grid;gap:22px;justify-items:center}
-.final h2{font-weight:900;font-size:clamp(32px,6vw,68px);line-height:1.2}
-.final h2 span{color:var(--lime)}
+/* 最後の無料体験 */
+.final{position:relative;padding-block:0 clamp(56px,7vw,96px);text-align:center}
+.final .wall{--wh:clamp(260px,46svh,440px)}
+.final .reel{grid-template-columns:repeat(3,1fr)}
+.final .reel .col:nth-child(3){display:block}
+.final .reel .col:nth-child(n+4){display:none}
+.final .in{display:grid;gap:16px;justify-items:center;position:relative;padding-top:34px}
+.final h2{font-weight:900;font-size:clamp(33px,6vw,66px);line-height:1.3}
+.final .eyebrow{justify-content:center}
 .final .lead{margin-inline:auto}
 
-footer{background:var(--ink);color:var(--mute);border-top:1px solid var(--line);padding-block:40px 120px;font-size:13px}
-footer .wrap{display:grid;gap:14px}
+footer{background:var(--lime);padding-block:40px calc(110px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.8}
+footer .wrap{display:grid;gap:12px}
 footer .row{display:flex;align-items:center;gap:12px}
-footer img{width:46px;height:46px;border-radius:50%;background:#fff;padding:2px}
-footer strong{color:#fff;font-family:var(--f-sub);font-weight:800;font-size:18px}
-footer a{color:#fff}
-footer .links{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer img{width:56px;height:56px;border-radius:50%;background:#fff;padding:3px}
+footer strong{font-weight:900;font-size:19px}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:700}
+footer .links a{padding-block:10px}
 
-.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:none;transition:transform .3s,opacity .3s}
-.sticky.hide{transform:translateY(140%);opacity:0}
-.sticky .btn{width:100%}
+.sticky{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:none;transition:transform .3s,opacity .3s}
+.sticky.hide{transform:translateY(150%);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility 0s .3s}
+.sticky .btn{width:100%;min-height:52px;font-size:16px;box-shadow:0 0 0 4px #fff,0 14px 30px -8px rgba(23,33,11,.45)}
 
-.rv{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
-.rv.pre{transform:translateY(28px);opacity:.001}
-
-@media (max-width:900px){
-  .intro{grid-template-columns:1fr}
-  .stack{max-width:460px;width:100%;margin-inline:auto}
-  .points{grid-template-columns:1fr}
-  .point,.point + .point{padding:24px 0;border-left:0}
-  .classes{grid-template-columns:1fr}
-  .room{grid-template-columns:1fr}
-  .bar nav a.n{display:none}
-}
-@media (max-width:600px){
-  .reel{grid-template-columns:1fr 1fr}
-  .reel .col:nth-child(3){display:none}
-  .hero-in{padding-block:120px 36px}
-  .wordmark .o{-webkit-text-stroke:1.5px #fff}
-  .facts{display:grid;grid-template-columns:1fr 1fr;width:100%}
-  .facts span{padding:9px 12px;font-size:13px;text-align:center;border-bottom:1px solid rgba(255,255,255,.18)}
-  .facts span:nth-child(2n){border-right:0}
-  .facts span:nth-child(n+3){border-bottom:0}
-  .cta-row .btn{width:100%}
-  .hero-in{gap:14px}
-  .chapter{align-items:end;padding-block:80px 300px}
-  .chapter::before,.chapter.r::before{background:linear-gradient(180deg,rgba(14,15,12,.2) 0%,rgba(14,15,12,.4) 40%,rgba(14,15,12,.92) 75%)}
-  .chapter.r .in{text-align:left;justify-items:start;margin-left:0}
-  .chapter.r .chips{justify-content:flex-start}
-  .chapter .frame,.chapter.r .frame{width:130px;bottom:auto;top:90px;right:16px;left:auto}
-  .chapter{min-height:88svh;padding-bottom:112px}
-  .chapter .word{font-size:clamp(72px,24vw,120px)}
-  .chapter .word.long{font-size:clamp(48px,15.5vw,84px)}
-  .teacher{grid-template-columns:1fr}
+@media (max-width:899px){
+  .bar nav a.n,.brand small{display:none}
+  .about .wrap,.room,.points,.classes,.away-list,.flow{grid-template-columns:minmax(0,1fr)}
+  .points{gap:34px}
+  .cls{grid-template-columns:auto 1fr;gap:4px 18px;padding:22px 20px}
+  .cls .age{grid-row:1/3;width:92px;height:92px;margin:0;font-size:13px}
+  .cls .age b{font-size:37px}.cls .age b.j{font-size:20px}
+  .cls .tag{align-self:end}.cls h3{align-self:start;font-size:22px}
+  .cls p{grid-column:1/-1;margin-top:10px}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .away-list a:last-child{border-bottom:2px solid var(--ink)}
+  .teacher .wrap{grid-template-columns:minmax(0,1fr)}
+  .flow li{grid-template-columns:auto 1fr;gap:18px}
+  .flow li+li::before{left:35px;right:auto;top:-30px;height:34px;border-top:0;border-left:3px dotted var(--ink)}
   .sticky{display:block}
-  .scroll-cue{display:none}
-  .brand small{display:none}
+  .chapter{--fr:calc(min(31vw,150px)*1.3334)}
+  .chapter .frame{top:calc(var(--fh) + 4px - var(--fr))}
+  .chapter.long .frame{top:calc(var(--fh) - var(--ws)*1.04 - 8px - var(--fr))}
+  .chapter h3{margin-top:6px}
 }
+@media (max-width:599px){
+  .hero .btn-line{width:100%}
+  .hero .btn-sub{width:100%;min-height:50px;font-size:16px}
+}
+@media (min-width:600px) and (max-width:899px){
+  .hero .wall{--wh:52svh}
+  .chapter{--fh:60svh}
+}
+@media (min-width:900px) and (hover:hover){.pn{display:flex}.rail-hint{display:none}}
+@media (min-width:900px){
+  .final .reel{grid-template-columns:repeat(6,1fr);gap:8px}
+  .final .reel .col:nth-child(n+4){display:block}
+  .hero{min-height:min(100svh,840px);display:grid;align-items:center}
+  .hero{padding-top:0}
+  .hero .wall{position:absolute;inset:0 0 0 auto;width:55%;height:auto}
+  .hero .reel{grid-template-columns:repeat(3,1fr);gap:8px;clip-path:ellipse(100% 130% at 100% 44%)}
+  .hero .reel .col:nth-child(3){display:block}
+  .hero .wall .m{display:none}.hero .wall .d{display:block}
+  .hero-in{margin-top:0;padding-block:110px 56px;gap:20px}
+  .hero-in>*{max-width:42%}
+  .hero-in .cta{max-width:47%}
+  .hero .btn{padding-inline:22px;font-size:16px}
+  .hero h1{max-width:none}
+  .hero h1 .eyebrow{position:static;margin-bottom:22px;font-size:16px}
+  .wordmark{font-size:clamp(84px,9.2vw,140px);line-height:.98}
+  .catch{font-size:clamp(28px,3.1vw,42px)}
+  .chapter{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:min(92svh,780px)}
+  .chapter{--ws:clamp(130px,16vw,236px)}
+  .chapter.long{--ws:clamp(90px,10.6vw,156px)}
+  .chapter .film{height:auto}
+  .chapter .film>div{clip-path:ellipse(100% 130% at 0 44%)}
+  .chapter .arcs.m{display:none}
+  .chapter .in{margin:0;width:auto;align-content:center;padding:70px max(20px,calc((100vw - 1180px)/2 + 20px)) 70px 20px;gap:16px}
+  .chapter.r .film{order:2}
+  .chapter.r .in{padding-left:max(20px,calc((100vw - 1180px)/2 + 20px));padding-right:40px}
+  .chapter .word{margin-left:-.42em}
+  .chapter.r .word{margin-left:0}
+  .chapter.long .word{margin-left:-.6em}
+  .chapter .frame{top:auto;bottom:44px;right:max(20px,calc((100vw - 1180px)/2 + 20px));width:190px}
+  .chapter.r .frame{right:52%}
+  .chapter .txt,.chapter .chips{max-width:min(21em,calc(50vw - 244px))}
+  .chapter .arcs.d{display:block}
+}
+@media (max-width:899px){.chapter .arcs.d{display:none}}
+@supports not (height:1svh){.wall{--wh:300px}.chapter{--fh:440px}}
 @media (prefers-reduced-motion:reduce){
-  .ticker .track,.scroll-cue::after{animation:none}
-  .rv,.rv.pre,.chapter .word span{transform:none!important;opacity:1!important;transition:none}
+  .ticker .track,.word.go .w{animation:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -299,39 +348,45 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></symbol>
-  <symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2Zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600Z"/></symbol>
 </svg>
 <div class="page">
 
 <header class="bar" id="bar">
-  <a class="brand" href="#top"><img src="logo.png" alt="" width="40" height="40"><span><b>sowers 体操教室</b><small>徳島タンブ／ステップ／ホップ／ジャンプ／フレッシュ</small></span></a>
+  <a class="brand" href="#top"><img src="logo.png" alt="" width="42" height="42"><span><b>sowers 体操教室</b><small>徳島タンブ／ステップ／ホップ／ジャンプ／フレッシュ</small></span></a>
   <nav>
     <a class="n" href="#classes">クラス</a>
     <a class="n" href="#find">教室を探す</a>
+    <a class="n" href="#flow">体験の流れ</a>
     <a class="n" href="#faq">よくある質問</a>
     <a class="mini" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener">無料体験</a>
   </nav>
 </header>
 
-<section class="hero" id="top" style="padding:0">
-  <div class="reel" aria-hidden="true">
-    <div class="col" data-clips="t307,t241,t806"></div>
-    <div class="col" data-clips="t256,t654,t740"></div>
-    <div class="col" data-clips="t148,t252,t840"></div>
-  </div>
-  <svg class="arc" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 290 C 250 -60, 600 -60, 1000 250"/></svg>
-  <div class="wrap hero-in">
-    <p class="eyebrow">徳島の子ども体操教室</p>
-    <h1 class="wordmark">Jump<span class="l">.</span> <span class="o">Roll</span><span class="l">.</span><br>Fly<span class="l">.</span></h1>
-    <p class="catch">「できた！」の数だけ、<mark>強くなる。</mark></p>
-    <p class="lead">跳んで、回って、夢中になる。エアトランポリンで、どんな子も自分のペースで新しい技に挑戦できる体操教室です。</p>
-    <div class="facts"><span>徳島県内<b>6</b>教室</span><span>満<b>3</b>歳から</span><span>振替<b>OK</b></span><span>無料体験<b>受付中</b></span></div>
-    <div class="cta-row">
-      <a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a>
-      <a class="btn btn-ghost" href="#find">近くの教室を探す</a>
+<section class="hero" id="top">
+  <div class="wall" aria-hidden="true">
+    <div class="reel">
+      <div class="col" data-clips="cart,flip" style="background:url(cart.jpg) center/cover"></div>
+      <div class="col" data-clips="girl,dash" style="background:url(girl.jpg) center/cover"></div>
+      <div class="col" data-clips="leap,whee"></div>
     </div>
+    <svg class="arcs m" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="o" d="M-5.3 93.9L-0.8 95.3L3.7 96.6L8.3 97.7L13.0 98.7L17.7 99.5L22.4 100.1L27.2 100.6L31.9 101.0L36.7 101.2L41.5 101.2L46.3 101.1L51.1 100.8L55.9 100.3L60.6 99.7L65.3 99.0L70.0 98.0L74.6 97.0L79.2 95.8L83.7 94.4L88.2 92.9L92.5 91.2L96.8 89.4L96.8 89.4L92.7 91.7L88.5 93.7L84.1 95.6L79.6 97.2L75.1 98.7L70.4 100.0L65.7 101.1L61.0 102.0L56.2 102.7L51.3 103.3L46.4 103.6L41.6 103.8L36.7 103.7L31.8 103.5L26.9 103.1L22.1 102.4L17.3 101.6L12.6 100.5L8.0 99.3L3.4 97.8L-1.1 96.1L-5.3 93.9Z"/><path class="p" d="M44.3 104.5L47.9 104.4L51.4 104.2L54.9 103.9L58.4 103.5L61.9 103.0L65.4 102.4L68.8 101.8L72.3 101.0L75.7 100.2L79.0 99.3L82.4 98.4L85.7 97.3L89.0 96.2L92.2 95.0L95.4 93.7L98.5 92.3L101.7 90.9L104.7 89.4L107.7 87.8L110.7 86.2L113.6 84.4L116.4 82.7L116.4 82.7L113.8 84.9L111.1 86.9L108.3 88.8L105.3 90.6L102.3 92.4L99.3 94.0L96.1 95.5L92.9 96.9L89.7 98.2L86.4 99.4L83.0 100.5L79.6 101.4L76.2 102.3L72.7 103.0L69.2 103.7L65.7 104.2L62.1 104.6L58.6 104.8L55.0 105.0L51.4 105.0L47.9 104.9L44.3 104.5Z"/><path class="g" d="M81.4 95.3L82.5 95.0L83.6 94.6L84.7 94.3L85.8 93.9L86.8 93.6L87.9 93.2L88.9 92.8L90.0 92.4L91.0 92.0L92.1 91.6L93.1 91.2L94.2 90.8L95.2 90.3L96.2 89.9L97.2 89.4L98.3 89.0L99.3 88.5L100.3 88.0L101.3 87.5L102.3 87.1L103.3 86.6L104.2 86.0L104.2 86.0L103.5 87.0L102.6 87.7L101.7 88.5L100.8 89.1L99.9 89.8L98.9 90.4L97.9 90.9L96.9 91.5L95.9 92.0L94.9 92.4L93.8 92.8L92.7 93.2L91.6 93.6L90.5 93.9L89.4 94.1L88.3 94.4L87.2 94.6L86.1 94.8L84.9 95.0L83.8 95.1L82.6 95.3L81.4 95.3Z"/></svg>
+    <svg class="arcs d" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="o" d="M14.4 -25.3L12.9 -22.1L11.5 -18.8L10.1 -15.5L8.9 -12.2L7.7 -8.8L6.5 -5.4L5.5 -1.9L4.5 1.6L3.6 5.2L2.8 8.8L2.1 12.4L1.4 16.0L0.9 19.7L0.4 23.3L-0.1 27.0L-0.4 30.8L-0.6 34.5L-0.8 38.2L-0.9 41.9L-0.9 45.7L-0.8 49.4L-0.7 53.1L-0.7 53.1L-1.3 49.4L-1.6 45.7L-1.9 41.9L-2.0 38.2L-2.0 34.4L-1.9 30.6L-1.7 26.9L-1.4 23.1L-1.0 19.4L-0.4 15.7L0.2 12.0L1.0 8.4L1.8 4.8L2.8 1.2L3.9 -2.3L5.1 -5.8L6.4 -9.2L7.7 -12.6L9.2 -15.9L10.8 -19.1L12.5 -22.3L14.4 -25.3Z"/><path class="p" d="M-2.0 30.2L-2.3 33.3L-2.4 36.5L-2.5 39.6L-2.6 42.7L-2.6 45.9L-2.5 49.0L-2.4 52.2L-2.2 55.3L-2.0 58.4L-1.7 61.5L-1.3 64.7L-0.9 67.7L-0.5 70.8L0.0 73.9L0.6 77.0L1.2 80.0L1.9 83.0L2.7 86.0L3.5 89.0L4.3 91.9L5.2 94.8L6.2 97.7L6.2 97.7L4.9 94.9L3.7 92.1L2.6 89.2L1.6 86.3L0.7 83.3L-0.1 80.3L-0.8 77.2L-1.5 74.2L-2.1 71.1L-2.6 68.0L-3.0 64.9L-3.4 61.7L-3.6 58.6L-3.8 55.4L-3.9 52.2L-3.9 49.1L-3.8 45.9L-3.7 42.7L-3.4 39.6L-3.1 36.4L-2.7 33.3L-2.0 30.2Z"/><path class="g" d="M1.3 71.2L1.6 73.0L1.9 74.8L2.3 76.6L2.7 78.4L3.0 80.2L3.4 82.0L3.9 83.8L4.3 85.6L4.8 87.3L5.3 89.1L5.8 90.8L6.3 92.6L6.8 94.3L7.4 96.0L8.0 97.7L8.6 99.4L9.2 101.1L9.8 102.8L10.5 104.5L11.2 106.1L11.9 107.7L12.6 109.4L12.6 109.4L11.6 107.9L10.7 106.3L9.8 104.7L9.0 103.1L8.3 101.5L7.5 99.8L6.8 98.1L6.2 96.4L5.6 94.7L5.0 93.0L4.4 91.2L3.9 89.5L3.5 87.7L3.1 85.9L2.7 84.1L2.3 82.3L2.0 80.4L1.8 78.6L1.6 76.8L1.4 74.9L1.3 73.1L1.3 71.2Z"/></svg>
   </div>
-  <span class="scroll-cue" aria-hidden="true">スクロール</span>
+  <div class="wrap hero-in">
+    <h1>
+      <span class="eyebrow">徳島の子ども体操教室</span>
+      <span class="big wordmark" aria-label="Jump. Roll. Fly."><span class="w" data-t="Jump.">Jump<i class="p">.</i></span> <span class="w" data-t="Roll.">Roll<i class="o">.</i></span><br><span class="w" data-t="Fly.">Fly<i class="l">.</i></span></span>
+    </h1>
+    <p class="catch"><span>「できた！」の数だけ、</span><span><mark>強くなる。</mark></span></p>
+    <div class="cta">
+      <a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a>
+      <a class="btn btn-sub" href="#find">近くの教室を探す</a>
+    </div>
+    <ul class="facts"><li>徳島県内<b><em>6</em>教室</b></li><li>年齢は<b>満<em>3</em>歳〜</b></li><li>どの教室でも<b>振替OK</b></li><li>無料体験<b>受付中</b></li></ul>
+    <p class="lead">跳んで、回って、夢中になる。エアトランポリンで、どんな子も自分のペースで新しい技に挑戦できる体操教室です。</p>
+  </div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="track">
@@ -339,107 +394,111 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px}
   <span>Jump</span><span>Roll</span><span>Handstand</span><span>Cartwheel</span><span>Back Flip</span><span>Challenge</span>
 </div></div>
 
-<section>
-  <div class="wrap intro">
-    <div class="body rv">
+<section class="about">
+  <div class="wrap">
+    <div class="body">
       <p class="eyebrow">教室について</p>
-      <h2>はじめての子も、<br><span class="u">夢中になれる</span>体操教室。</h2>
+      <h2>はじめての子も、<br><mark>夢中になれる</mark>体操教室。</h2>
       <p>空気でふくらむエアトランポリン（エアトラックマット）は、マットとトランポリンの間のような弾む床。小さな力でも高く跳べて、転んでも痛くありません。だから、運動が苦手な子も、はじめての子も、思いきってチャレンジできます。</p>
       <p>前転・側転・倒立から、ブリッジ、そしてバク転まで。一人ひとりのペースに合わせて、「できた！」を一つずつ積み重ねていきます。</p>
     </div>
-    <div class="stack rv">
-      <figure class="a"><img src="p273.jpg" alt="エアトランポリンの上で回転する子ども" loading="lazy"></figure>
-      <figure class="b"><img src="p360.jpg" alt="ブロックを使って倒立回転に挑戦する子ども" loading="lazy"></figure>
+    <div class="pics">
+      <figure class="a"><img src="p322.jpg" alt="エアトランポリンで高く跳ぶ子どもたち" width="1034" height="926" loading="lazy"></figure>
+      <figure class="b"><video data-auto muted playsinline loop preload="none" poster="tot.jpg" src="tot.mp4" aria-label="マットの上で側転に挑戦する小さな子"></video></figure>
       <div class="stamp"><span><b>安全</b>エアトラック<br>だから</span></div>
     </div>
   </div>
 </section>
 
-<section class="chapter" aria-labelledby="c1">
-  <video class="bg" data-auto muted playsinline loop preload="none" poster="j7279.jpg" src="j7279.mp4" aria-hidden="true"></video>
-  <div class="wrap">
-    <div class="in">
-      <span class="no">01 / 03</span>
-      <p class="word" aria-hidden="true"><span>JUMP</span></p>
-      <h3 id="c1">まずは、思いきり跳ぶ。</h3>
-      <p>エアトランポリンは、普通の床の約2倍の高さまで跳べます。楽しくジャンプを繰り返すうちに、体幹やバランス感覚が自然と育ちます。</p>
-      <div class="chips"><span>ジャンプ</span><span>体幹</span><span>バランス</span></div>
-    </div>
+<section class="chapter" style="--c:var(--lime)" aria-labelledby="c1">
+  <div class="film"><div><video data-auto muted playsinline loop preload="none" poster="jump.jpg" src="jump.mp4" aria-hidden="true"></video></div>
+    <svg class="arcs m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M-5.3 93.9L-0.8 95.3L3.7 96.6L8.3 97.7L13.0 98.7L17.7 99.5L22.4 100.1L27.2 100.6L31.9 101.0L36.7 101.2L41.5 101.2L46.3 101.1L51.1 100.8L55.9 100.3L60.6 99.7L65.3 99.0L70.0 98.0L74.6 97.0L79.2 95.8L83.7 94.4L88.2 92.9L92.5 91.2L96.8 89.4L96.8 89.4L92.7 91.7L88.5 93.7L84.1 95.6L79.6 97.2L75.1 98.7L70.4 100.0L65.7 101.1L61.0 102.0L56.2 102.7L51.3 103.3L46.4 103.6L41.6 103.8L36.7 103.7L31.8 103.5L26.9 103.1L22.1 102.4L17.3 101.6L12.6 100.5L8.0 99.3L3.4 97.8L-1.1 96.1L-5.3 93.9Z"/><path class="p" d="M44.3 104.5L47.9 104.4L51.4 104.2L54.9 103.9L58.4 103.5L61.9 103.0L65.4 102.4L68.8 101.8L72.3 101.0L75.7 100.2L79.0 99.3L82.4 98.4L85.7 97.3L89.0 96.2L92.2 95.0L95.4 93.7L98.5 92.3L101.7 90.9L104.7 89.4L107.7 87.8L110.7 86.2L113.6 84.4L116.4 82.7L116.4 82.7L113.8 84.9L111.1 86.9L108.3 88.8L105.3 90.6L102.3 92.4L99.3 94.0L96.1 95.5L92.9 96.9L89.7 98.2L86.4 99.4L83.0 100.5L79.6 101.4L76.2 102.3L72.7 103.0L69.2 103.7L65.7 104.2L62.1 104.6L58.6 104.8L55.0 105.0L51.4 105.0L47.9 104.9L44.3 104.5Z"/></svg>
+    <svg class="arcs d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M85.6 -25.3L87.1 -22.1L88.5 -18.8L89.9 -15.5L91.1 -12.2L92.3 -8.8L93.5 -5.4L94.5 -1.9L95.5 1.6L96.4 5.2L97.2 8.8L97.9 12.4L98.6 16.0L99.1 19.7L99.6 23.3L100.1 27.0L100.4 30.8L100.6 34.5L100.8 38.2L100.9 41.9L100.9 45.7L100.8 49.4L100.7 53.1L100.7 53.1L101.3 49.4L101.6 45.7L101.9 41.9L102.0 38.2L102.0 34.4L101.9 30.6L101.7 26.9L101.4 23.1L101.0 19.4L100.4 15.7L99.8 12.0L99.0 8.4L98.2 4.8L97.2 1.2L96.1 -2.3L94.9 -5.8L93.6 -9.2L92.3 -12.6L90.8 -15.9L89.2 -19.1L87.5 -22.3L85.6 -25.3Z"/><path class="p" d="M102.0 30.2L102.3 33.5L102.5 36.9L102.6 40.2L102.6 43.6L102.6 46.9L102.5 50.3L102.3 53.6L102.1 57.0L101.8 60.3L101.5 63.6L101.1 66.9L100.6 70.2L100.0 73.5L99.4 76.8L98.8 80.0L98.0 83.2L97.2 86.4L96.4 89.6L95.4 92.7L94.5 95.8L93.4 98.9L92.3 101.9L92.3 101.9L93.8 99.0L95.1 96.0L96.3 92.9L97.4 89.8L98.4 86.7L99.4 83.5L100.2 80.3L101.0 77.1L101.7 73.8L102.2 70.5L102.7 67.2L103.1 63.8L103.5 60.5L103.7 57.1L103.8 53.7L103.9 50.3L103.8 47.0L103.7 43.6L103.4 40.2L103.1 36.9L102.7 33.5L102.0 30.2Z"/></svg></div>
+  <div class="wrap in">
+    <p class="big word" aria-hidden="true"><span class="w" data-t="JUMP">JUMP</span></p>
+    <h3 id="c1">まずは、思いきり跳ぶ。</h3>
+    <p class="txt">エアトランポリンは、普通の床の約2倍の高さまで跳べます。楽しくジャンプを繰り返すうちに、体幹やバランス感覚が自然と育ちます。</p>
+    <div class="chips"><span>ジャンプ</span><span>体幹</span><span>バランス</span></div>
   </div>
-  <div class="frame"><video data-auto muted playsinline loop preload="none" poster="t811.jpg" src="t811.mp4" aria-hidden="true"></video></div>
+  <div class="frame"><video data-auto muted playsinline loop preload="none" poster="leap.jpg" src="leap.mp4" aria-hidden="true"></video></div>
 </section>
 
-<section class="chapter r" aria-labelledby="c2">
-  <video class="bg" data-auto muted playsinline loop preload="none" poster="t242.jpg" src="t242.mp4" aria-hidden="true"></video>
-  <div class="wrap">
-    <div class="in">
-      <span class="no">02 / 03</span>
-      <p class="word" aria-hidden="true"><span>ROLL</span></p>
-      <h3 id="c2">回る、支える、ひっくり返る。</h3>
-      <p>前転・後転・側転・倒立・ブリッジ。体操の基本の動きを、やわらかいマットの上でくり返し練習します。3か月ごとにテーマを変えるので、飽きずに続けられます。</p>
-      <div class="chips"><span>前転・後転</span><span>側転</span><span>倒立</span><span>ブリッジ</span></div>
-    </div>
+<section class="chapter r" style="--c:var(--pink)" aria-labelledby="c2">
+  <div class="film"><div><video data-auto muted playsinline loop preload="none" poster="roll.jpg" src="roll.mp4" aria-hidden="true"></video></div>
+    <svg class="arcs m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M-5.3 93.9L-0.8 95.3L3.7 96.6L8.3 97.7L13.0 98.7L17.7 99.5L22.4 100.1L27.2 100.6L31.9 101.0L36.7 101.2L41.5 101.2L46.3 101.1L51.1 100.8L55.9 100.3L60.6 99.7L65.3 99.0L70.0 98.0L74.6 97.0L79.2 95.8L83.7 94.4L88.2 92.9L92.5 91.2L96.8 89.4L96.8 89.4L92.7 91.7L88.5 93.7L84.1 95.6L79.6 97.2L75.1 98.7L70.4 100.0L65.7 101.1L61.0 102.0L56.2 102.7L51.3 103.3L46.4 103.6L41.6 103.8L36.7 103.7L31.8 103.5L26.9 103.1L22.1 102.4L17.3 101.6L12.6 100.5L8.0 99.3L3.4 97.8L-1.1 96.1L-5.3 93.9Z"/><path class="p" d="M44.3 104.5L47.9 104.4L51.4 104.2L54.9 103.9L58.4 103.5L61.9 103.0L65.4 102.4L68.8 101.8L72.3 101.0L75.7 100.2L79.0 99.3L82.4 98.4L85.7 97.3L89.0 96.2L92.2 95.0L95.4 93.7L98.5 92.3L101.7 90.9L104.7 89.4L107.7 87.8L110.7 86.2L113.6 84.4L116.4 82.7L116.4 82.7L113.8 84.9L111.1 86.9L108.3 88.8L105.3 90.6L102.3 92.4L99.3 94.0L96.1 95.5L92.9 96.9L89.7 98.2L86.4 99.4L83.0 100.5L79.6 101.4L76.2 102.3L72.7 103.0L69.2 103.7L65.7 104.2L62.1 104.6L58.6 104.8L55.0 105.0L51.4 105.0L47.9 104.9L44.3 104.5Z"/></svg>
+    <svg class="arcs d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M85.6 -25.3L87.1 -22.1L88.5 -18.8L89.9 -15.5L91.1 -12.2L92.3 -8.8L93.5 -5.4L94.5 -1.9L95.5 1.6L96.4 5.2L97.2 8.8L97.9 12.4L98.6 16.0L99.1 19.7L99.6 23.3L100.1 27.0L100.4 30.8L100.6 34.5L100.8 38.2L100.9 41.9L100.9 45.7L100.8 49.4L100.7 53.1L100.7 53.1L101.3 49.4L101.6 45.7L101.9 41.9L102.0 38.2L102.0 34.4L101.9 30.6L101.7 26.9L101.4 23.1L101.0 19.4L100.4 15.7L99.8 12.0L99.0 8.4L98.2 4.8L97.2 1.2L96.1 -2.3L94.9 -5.8L93.6 -9.2L92.3 -12.6L90.8 -15.9L89.2 -19.1L87.5 -22.3L85.6 -25.3Z"/><path class="p" d="M102.0 30.2L102.3 33.5L102.5 36.9L102.6 40.2L102.6 43.6L102.6 46.9L102.5 50.3L102.3 53.6L102.1 57.0L101.8 60.3L101.5 63.6L101.1 66.9L100.6 70.2L100.0 73.5L99.4 76.8L98.8 80.0L98.0 83.2L97.2 86.4L96.4 89.6L95.4 92.7L94.5 95.8L93.4 98.9L92.3 101.9L92.3 101.9L93.8 99.0L95.1 96.0L96.3 92.9L97.4 89.8L98.4 86.7L99.4 83.5L100.2 80.3L101.0 77.1L101.7 73.8L102.2 70.5L102.7 67.2L103.1 63.8L103.5 60.5L103.7 57.1L103.8 53.7L103.9 50.3L103.8 47.0L103.7 43.6L103.4 40.2L103.1 36.9L102.7 33.5L102.0 30.2Z"/></svg></div>
+  <div class="wrap in">
+    <p class="big word" aria-hidden="true"><span class="w" data-t="ROLL">ROLL</span></p>
+    <h3 id="c2">回る、支える、ひっくり返る。</h3>
+    <p class="txt">前転・後転・側転・倒立・ブリッジ。体操の基本の動きを、やわらかいマットの上でくり返し練習します。3か月ごとにテーマを変えるので、飽きずに続けられます。</p>
+    <div class="chips"><span>前転・後転</span><span>側転</span><span>倒立</span><span>ブリッジ</span></div>
   </div>
-  <div class="frame"><video data-auto muted playsinline loop preload="none" poster="t840.jpg" src="t840.mp4" aria-hidden="true"></video></div>
+  <div class="frame"><video data-auto muted playsinline loop preload="none" poster="whee.jpg" src="whee.mp4" aria-hidden="true"></video></div>
 </section>
 
-<section class="chapter" aria-labelledby="c3">
-  <video class="bg" data-auto muted playsinline loop preload="none" poster="t314.jpg" src="t314.mp4" aria-hidden="true"></video>
-  <div class="wrap">
-    <div class="in">
-      <span class="no">03 / 03</span>
-      <p class="word long" aria-hidden="true"><span>CHALLENGE</span></p>
-      <h3 id="c3">いつか、バク転へ。</h3>
-      <p>補助やセーフティマットを使いながら、段階をふんでアクロバット技へ。いきなり難しい技はしません。「もう一回！」が自然に出てくる練習です。</p>
-      <div class="chips"><span>ロンダート</span><span>ハンドスプリング</span><span>バク転</span></div>
-    </div>
+<section class="chapter long" style="--c:var(--orange)" aria-labelledby="c3">
+  <div class="film"><div><video data-auto muted playsinline loop preload="none" poster="chal.jpg" src="chal.mp4" aria-hidden="true"></video></div>
+    <svg class="arcs m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M-5.3 93.9L-0.8 95.3L3.7 96.6L8.3 97.7L13.0 98.7L17.7 99.5L22.4 100.1L27.2 100.6L31.9 101.0L36.7 101.2L41.5 101.2L46.3 101.1L51.1 100.8L55.9 100.3L60.6 99.7L65.3 99.0L70.0 98.0L74.6 97.0L79.2 95.8L83.7 94.4L88.2 92.9L92.5 91.2L96.8 89.4L96.8 89.4L92.7 91.7L88.5 93.7L84.1 95.6L79.6 97.2L75.1 98.7L70.4 100.0L65.7 101.1L61.0 102.0L56.2 102.7L51.3 103.3L46.4 103.6L41.6 103.8L36.7 103.7L31.8 103.5L26.9 103.1L22.1 102.4L17.3 101.6L12.6 100.5L8.0 99.3L3.4 97.8L-1.1 96.1L-5.3 93.9Z"/><path class="p" d="M44.3 104.5L47.9 104.4L51.4 104.2L54.9 103.9L58.4 103.5L61.9 103.0L65.4 102.4L68.8 101.8L72.3 101.0L75.7 100.2L79.0 99.3L82.4 98.4L85.7 97.3L89.0 96.2L92.2 95.0L95.4 93.7L98.5 92.3L101.7 90.9L104.7 89.4L107.7 87.8L110.7 86.2L113.6 84.4L116.4 82.7L116.4 82.7L113.8 84.9L111.1 86.9L108.3 88.8L105.3 90.6L102.3 92.4L99.3 94.0L96.1 95.5L92.9 96.9L89.7 98.2L86.4 99.4L83.0 100.5L79.6 101.4L76.2 102.3L72.7 103.0L69.2 103.7L65.7 104.2L62.1 104.6L58.6 104.8L55.0 105.0L51.4 105.0L47.9 104.9L44.3 104.5Z"/></svg>
+    <svg class="arcs d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M85.6 -25.3L87.1 -22.1L88.5 -18.8L89.9 -15.5L91.1 -12.2L92.3 -8.8L93.5 -5.4L94.5 -1.9L95.5 1.6L96.4 5.2L97.2 8.8L97.9 12.4L98.6 16.0L99.1 19.7L99.6 23.3L100.1 27.0L100.4 30.8L100.6 34.5L100.8 38.2L100.9 41.9L100.9 45.7L100.8 49.4L100.7 53.1L100.7 53.1L101.3 49.4L101.6 45.7L101.9 41.9L102.0 38.2L102.0 34.4L101.9 30.6L101.7 26.9L101.4 23.1L101.0 19.4L100.4 15.7L99.8 12.0L99.0 8.4L98.2 4.8L97.2 1.2L96.1 -2.3L94.9 -5.8L93.6 -9.2L92.3 -12.6L90.8 -15.9L89.2 -19.1L87.5 -22.3L85.6 -25.3Z"/><path class="p" d="M102.0 30.2L102.3 33.5L102.5 36.9L102.6 40.2L102.6 43.6L102.6 46.9L102.5 50.3L102.3 53.6L102.1 57.0L101.8 60.3L101.5 63.6L101.1 66.9L100.6 70.2L100.0 73.5L99.4 76.8L98.8 80.0L98.0 83.2L97.2 86.4L96.4 89.6L95.4 92.7L94.5 95.8L93.4 98.9L92.3 101.9L92.3 101.9L93.8 99.0L95.1 96.0L96.3 92.9L97.4 89.8L98.4 86.7L99.4 83.5L100.2 80.3L101.0 77.1L101.7 73.8L102.2 70.5L102.7 67.2L103.1 63.8L103.5 60.5L103.7 57.1L103.8 53.7L103.9 50.3L103.8 47.0L103.7 43.6L103.4 40.2L103.1 36.9L102.7 33.5L102.0 30.2Z"/></svg></div>
+  <div class="wrap in">
+    <p class="big word" aria-hidden="true"><span class="w" data-t="CHALLENGE">CHALLENGE</span></p>
+    <h3 id="c3">いつか、バク転へ。</h3>
+    <p class="txt">補助やセーフティマットを使いながら、段階をふんでアクロバット技へ。いきなり難しい技はしません。「もう一回！」が自然に出てくる練習です。</p>
+    <div class="chips"><span>ロンダート</span><span>ハンドスプリング</span><span>バク転</span></div>
   </div>
-  <div class="frame"><video data-auto muted playsinline loop preload="none" poster="t800.jpg" src="t800.mp4" aria-hidden="true"></video></div>
+  <div class="frame"><video data-auto muted playsinline loop preload="none" poster="bhs.jpg" src="bhs.mp4" aria-hidden="true"></video></div>
 </section>
 
-<section class="dark growth">
+<section class="growth">
   <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">成長ストーリー</p><h2>できなかったことが、<br>できるようになるまで。</h2><p>実際のレッスンの様子です。先生がそばで支えながら、一人ひとりのペースで次のステップへ。</p></div>
-    <div class="rail">
-      <figure><div class="clip"><span class="step">STEP 1</span><video data-auto muted playsinline loop preload="none" poster="t148.jpg" src="t148.mp4"></video></div><figcaption><b>まずは体を動かす楽しさ</b><span>走る・跳ぶでウォーミングアップ</span></figcaption></figure>
-      <figure><div class="clip"><span class="step">STEP 2</span><video data-auto muted playsinline loop preload="none" poster="t632.jpg" src="t632.mp4"></video></div><figcaption><b>ブリッジで体をしなやかに</b><span>柔軟性と支える力</span></figcaption></figure>
-      <figure><div class="clip"><span class="step">STEP 3</span><video data-auto muted playsinline loop preload="none" poster="t241.jpg" src="t241.mp4"></video></div><figcaption><b>より難しい技にチャレンジ</b><span>宙返りなどのアクロバット技へ</span></figcaption></figure>
-      <figure><div class="clip"><span class="step">STEP 4</span><video data-auto muted playsinline loop preload="none" poster="t637.jpg" src="t637.mp4"></video></div><figcaption><b>先生と一緒に倒立</b><span>補助があるから怖くない</span></figcaption></figure>
-      <figure><div class="clip"><span class="step">STEP 5</span><video data-auto muted playsinline loop preload="none" poster="t535.jpg" src="t535.mp4"></video></div><figcaption><b>補助つきで回転技へ</b><span>体の使い方を一つずつ</span></figcaption></figure>
-      <figure><div class="clip"><span class="step">STEP 6</span><video data-auto muted playsinline loop preload="none" poster="t730.jpg" src="t730.mp4"></video></div><figcaption><b>助走をつけて大きく</b><span>エアトラックの上で思いきり</span></figcaption></figure>
-      <figure><div class="clip"><span class="step">DONE!</span><video data-auto muted playsinline loop preload="none" poster="t601.jpg" src="t601.mp4"></video></div><figcaption><b>「できた！」をハイタッチで</b><span>この瞬間のために</span></figcaption></figure>
+    <div class="head"><p class="eyebrow">成長ストーリー</p><h2>できなかったことが、<br>できるようになるまで。</h2><p>実際のレッスンの様子です。先生がそばで支えながら、一人ひとりのペースで進みます。</p></div>
+    <div class="pn"><button type="button" data-d="-1" aria-label="前の動画へ">←</button><button type="button" data-d="1" aria-label="次の動画へ">→</button></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="成長ストーリーの動画">
+      <figure><div class="clip"><video data-auto muted playsinline loop preload="none" poster="run.jpg" src="run.mp4"></video><span class="step">STEP 1</span></div><figcaption><b>まずは体を動かす楽しさ</b><span>走る・跳ぶでウォーミングアップ</span></figcaption></figure>
+      <figure><div class="clip" style="--k:var(--pink)"><video data-auto muted playsinline loop preload="none" poster="brid.jpg" src="brid.mp4"></video><span class="step">STEP 2</span></div><figcaption><b>ブリッジで体をしなやかに</b><span>柔軟性と支える力</span></figcaption></figure>
+      <figure><div class="clip" style="--k:var(--orange)"><video data-auto muted playsinline loop preload="none" poster="flip.jpg" src="flip.mp4"></video><span class="step">STEP 3</span></div><figcaption><b>より難しい技にチャレンジ</b><span>宙返りなどのアクロバット技へ</span></figcaption></figure>
+      <figure><div class="clip"><video data-auto muted playsinline loop preload="none" poster="inv.jpg" src="inv.mp4"></video><span class="step">STEP 4</span></div><figcaption><b>先生と一緒に倒立</b><span>補助があるから怖くない</span></figcaption></figure>
+      <figure><div class="clip" style="--k:var(--pink)"><video data-auto muted playsinline loop preload="none" poster="hand.jpg" src="hand.mp4"></video><span class="step">STEP 5</span></div><figcaption><b>補助つきで回転技へ</b><span>体の使い方を一つずつ</span></figcaption></figure>
+      <figure><div class="clip" style="--k:var(--orange)"><video data-auto muted playsinline loop preload="none" poster="dash.jpg" src="dash.mp4"></video><span class="step">STEP 6</span></div><figcaption><b>助走をつけて大きく</b><span>エアトラックの上で思いきり</span></figcaption></figure>
+      <figure><div class="clip" style="--k:var(--yellow)"><video data-auto muted playsinline loop preload="none" poster="done.jpg" src="done.mp4"></video><span class="step">DONE!</span></div><figcaption><b>「できた！」を先生と一緒に</b><span>この瞬間のために</span></figcaption></figure>
     </div>
     <p class="rail-hint">横にスワイプして見られます</p>
   </div>
 </section>
 
-<section>
+<section class="tint">
   <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">大切にしていること</p><h2>sowers 体操教室が<br>大切にしていること</h2></div>
-    <div class="points rv">
-      <div class="point"><span class="num">01</span><h3>できないことが、できる喜び</h3><p>体操は上達が目に見えてわかりやすいスポーツ。練習すれば必ずできるようになることを知り、自分から練習する子に育ちます。</p></div>
-      <div class="point"><span class="num">02</span><h3>体の使い方を、楽しく覚える</h3><p>毎回いろいろなジャンプや体幹運動を実施。走る・跳ぶ・回る・支える、すべての運動の土台になる力を育てます。</p></div>
-      <div class="point"><span class="num">03</span><h3>好きなスポーツと出会う入り口に</h3><p>小学生は関連クラブ「sowers sports club」で、10種目ほどのスポーツを体験できます。体操で身につけた力が、次の「好き」につながります。</p></div>
+    <div class="head"><h2>sowers 体操教室が<br>大切にしていること</h2></div>
+    <div class="points">
+      <div class="point">
+        <svg viewBox="0 0 96 72" aria-hidden="true"><path fill="#a6d613" d="M8 64C22 40 62 34 88 58 62 44 28 46 8 64Z"/><g stroke-width="7" stroke-linecap="round"><path stroke="var(--orange)" d="M24 32 14 18"/><path stroke="var(--yellow)" d="M38 25 34 8"/><path stroke="var(--orange)" d="M53 24 56 6"/><path stroke="var(--pink)" d="M67 29 78 13"/></g></svg>
+        <h3>できないことが、できる喜び</h3><p>体操は上達が目に見えてわかりやすいスポーツ。練習すれば必ずできるようになることを知り、自分から練習する子に育ちます。</p></div>
+      <div class="point">
+        <svg viewBox="0 0 96 72" aria-hidden="true"><path fill="var(--pink)" d="M6 62C18 14 44 4 60 28 44 16 24 24 6 62Z"/><path fill="var(--orange)" d="M56 60C62 36 78 30 90 46 78 40 66 44 56 60Z"/><circle cx="66" cy="16" r="10" fill="#a6d613"/></svg>
+        <h3>体の使い方を、楽しく覚える</h3><p>毎回いろいろなジャンプや体幹運動を実施。走る・跳ぶ・回る・支える、すべての運動の土台になる力を育てます。</p></div>
+      <div class="point">
+        <svg viewBox="0 0 96 72" aria-hidden="true"><path fill="#a6d613" d="M10 34C16 4 62-4 82 26 60 10 28 12 10 34Z"/><circle cx="20" cy="54" r="11" fill="var(--orange)"/><circle cx="48" cy="42" r="8" fill="var(--pink)"/><circle cx="74" cy="54" r="13" fill="var(--yellow)"/></svg>
+        <h3>好きなスポーツと出会う入り口に</h3><p>小学生は関連クラブ「sowers sports club」で、10種目ほどのスポーツを体験できます。体操で身につけた力が、次の「好き」につながります。</p></div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0" id="classes">
+<section class="tint" style="padding-top:0" id="classes">
   <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">クラス紹介</p><h2>年齢・レベルに合わせたクラス</h2><p>教室によってクラス名が少し異なります。どのクラスが合うか分からない場合も、LINEでお気軽にご相談ください。</p></div>
-    <div class="classes rv">
-      <div class="cls"><span class="tag">はじめての子に</span><h3>スタートクラス</h3><span class="age">満3歳〜</span><p>体操がはじめての子のためのクラス。ジャンプや前転など、体を動かす楽しさから始めます。</p></div>
-      <div class="cls"><span class="tag">基本からステップアップ</span><h3>ジュニアクラス</h3><span class="age">満5歳〜</span><p>側転・倒立・ブリッジなどの基本技から、ロンダートやハンドスプリングへ段階的にステップアップ。</p></div>
-      <div class="cls hot"><span class="tag">アクロバットに挑戦</span><h3>バク転・アクロバット</h3><span class="age">小学生〜</span><p>バク転などのアクロバット技に集中して取り組むクラス。補助とマットで安全に練習します（実施教室のみ）。</p></div>
+    <div class="head"><p class="eyebrow">クラス紹介</p><h2>年齢・レベルに合わせたクラス</h2><p>教室によってクラス名が少し異なります。どのクラスが合うか分からない場合も、LINEでお気軽にご相談ください。</p></div>
+    <div class="classes">
+      <div class="cls" style="--k:var(--lime)"><span class="age">満<b>3</b>歳〜</span><span class="tag">はじめての子に</span><h3>スタートクラス</h3><p>体操がはじめての子のためのクラス。ジャンプや前転など、体を動かす楽しさから始めます。</p></div>
+      <div class="cls" style="--k:var(--pink)"><span class="age">満<b>5</b>歳〜</span><span class="tag">基本からステップアップ</span><h3>ジュニアクラス</h3><p>側転・倒立・ブリッジなどの基本技から、ロンダートやハンドスプリングへ段階的にステップアップ。</p></div>
+      <div class="cls" style="--k:var(--orange)"><span class="age"><b class="j">小学生</b>から</span><span class="tag">アクロバットに挑戦</span><h3>バク転・アクロバット</h3><p>バク転などのアクロバット技に集中して取り組むクラス。補助とマットで安全に練習します（実施教室のみ）。</p></div>
     </div>
   </div>
 </section>
 
-<section class="dark finder" id="find">
+<section class="finder" id="find">
   <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">教室一覧</p><h2>教室を探す</h2><p>徳島県内6か所で開催しています。地域を選ぶと、曜日・時間・会場が表示されます。</p></div>
+    <div class="head"><p class="eyebrow">教室一覧</p><h2>教室を探す</h2><p>徳島県内6か所で開催しています。地域を選ぶと、曜日・時間・会場が表示されます。</p></div>
     <div class="tabs" role="tablist" aria-label="教室">
-      <button role="tab" aria-selected="true" aria-controls="r-ronden" id="tb-ronden">徳島市（論田）<small>土</small></button>
+      <button role="tab" aria-selected="true" aria-controls="r-ronden" id="tb-ronden">徳島市論田<small>土</small></button>
       <button role="tab" aria-selected="false" aria-controls="r-kitajima" id="tb-kitajima">北島<small>火</small></button>
       <button role="tab" aria-selected="false" aria-controls="r-anan" id="tb-anan">阿南<small>水</small></button>
       <button role="tab" aria-selected="false" aria-controls="r-komatsushima" id="tb-komatsushima">小松島<small>木</small></button>
@@ -449,7 +508,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px}
 
     <div class="room on" id="r-ronden" role="tabpanel" aria-labelledby="tb-ronden">
       <div class="info">
-        <div class="title"><h3>徳島タンブ体操教室</h3><span class="day">土曜</span></div>
+        <div class="title"><span class="day"><b>土</b>曜</span><h3>徳島タンブ体操教室</h3></div>
         <p class="addr">徳島市B&amp;G海洋センター（武道館）／徳島市論田町中開47-2</p>
         <div class="slots">
           <div class="slot"><span class="t">10:30–11:30</span><span class="n">Aクラス</span></div>
@@ -457,87 +516,96 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px}
           <div class="slot"><span class="t">13:00–14:00</span><span class="n">Cクラス</span></div>
           <div class="slot"><span class="t">14:15–15:30</span><span class="n">アクロバットクラス</span></div>
         </div>
-        <div class="fee"><b>7,000円／月</b><span>毎週土曜（長期休暇のある月は月3回の場合あり）</span></div>
+        <div class="fee"><span class="when">毎週土曜（長期休暇のある月は月3回の場合あり）</span><a class="ask" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener">月謝・空き状況はLINEで確認 →</a></div>
       </div>
-      <div class="mapbox"><iframe data-src="https://www.google.com/maps?q=%E5%BE%B3%E5%B3%B6%E5%B8%82B%26G%E6%B5%B7%E6%B4%8B%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E5%BE%B3%E5%B3%B6%E5%B8%82%E8%AB%96%E7%94%B0%E7%94%BA%E4%B8%AD%E9%96%8B47-2&z=15&output=embed" title="徳島市B&G海洋センターの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="mapbox"><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%BE%B3%E5%B3%B6%E5%B8%82B%26G%E6%B5%B7%E6%B4%8B%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E5%BE%B3%E5%B3%B6%E5%B8%82%E8%AB%96%E7%94%B0%E7%94%BA%E4%B8%AD%E9%96%8B47-2" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span>徳島市B&amp;G海洋センター（武道館）</span><b>Googleマップで開く</b></a><iframe data-src="https://www.google.com/maps?q=%E5%BE%B3%E5%B3%B6%E5%B8%82B%26G%E6%B5%B7%E6%B4%8B%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E5%BE%B3%E5%B3%B6%E5%B8%82%E8%AB%96%E7%94%B0%E7%94%BA%E4%B8%AD%E9%96%8B47-2&z=15&output=embed" title="徳島市B&G海洋センターの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
 
     <div class="room" id="r-kitajima" role="tabpanel" aria-labelledby="tb-kitajima">
       <div class="info">
-        <div class="title"><h3>北島ステップ体操教室</h3><span class="day">火曜</span></div>
+        <div class="title"><span class="day"><b>火</b>曜</span><h3>北島ステップ体操教室</h3></div>
         <p class="addr">サンライフ北島／板野郡北島町中村字川田9-1</p>
         <div class="slots">
           <div class="slot"><span class="t">16:00–16:50</span><span class="n">スタートクラス</span></div>
           <div class="slot"><span class="t">17:00–18:00</span><span class="n">ジュニアAクラス</span></div>
           <div class="slot"><span class="t">18:10–19:10</span><span class="n">ジュニアBクラス</span></div>
         </div>
-        <div class="fee"><b>5,000円／6,500円</b><span>スタート／ジュニア（月謝）・毎週火曜</span></div>
+        <div class="fee"><span class="when">毎週火曜</span><a class="ask" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener">月謝・空き状況はLINEで確認 →</a></div>
       </div>
-      <div class="mapbox"><iframe data-src="https://www.google.com/maps?q=%E3%82%B5%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%95%E5%8C%97%E5%B3%B6%20%E6%9D%BF%E9%87%8E%E9%83%A1%E5%8C%97%E5%B3%B6%E7%94%BA%E4%B8%AD%E6%9D%91%E5%AD%97%E5%B7%9D%E7%94%B09-1&z=15&output=embed" title="サンライフ北島の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="mapbox"><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%95%E5%8C%97%E5%B3%B6%20%E6%9D%BF%E9%87%8E%E9%83%A1%E5%8C%97%E5%B3%B6%E7%94%BA%E4%B8%AD%E6%9D%91%E5%AD%97%E5%B7%9D%E7%94%B09-1" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span>サンライフ北島</span><b>Googleマップで開く</b></a><iframe data-src="https://www.google.com/maps?q=%E3%82%B5%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%95%E5%8C%97%E5%B3%B6%20%E6%9D%BF%E9%87%8E%E9%83%A1%E5%8C%97%E5%B3%B6%E7%94%BA%E4%B8%AD%E6%9D%91%E5%AD%97%E5%B7%9D%E7%94%B09-1&z=15&output=embed" title="サンライフ北島の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
 
     <div class="room" id="r-anan" role="tabpanel" aria-labelledby="tb-anan">
       <div class="info">
-        <div class="title"><h3>阿南ジャンプ体操教室</h3><span class="day">水曜</span></div>
+        <div class="title"><span class="day"><b>水</b>曜</span><h3>阿南ジャンプ体操教室</h3></div>
         <p class="addr">阿南B&amp;G海洋センター 体育館</p>
         <div class="slots">
           <div class="slot"><span class="t">16:00–16:50</span><span class="n">スタートクラス</span></div>
           <div class="slot"><span class="t">17:00–18:00</span><span class="n">ジュニアAクラス</span></div>
           <div class="slot"><span class="t">18:10–19:10</span><span class="n">ジュニアBクラス</span></div>
         </div>
-        <div class="fee"><b>5,000円／6,500円</b><span>スタート／ジュニア（月謝）・毎週水曜</span></div>
+        <div class="fee"><span class="when">毎週水曜</span><a class="ask" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener">月謝・空き状況はLINEで確認 →</a></div>
       </div>
-      <div class="mapbox"><iframe data-src="https://www.google.com/maps?q=%E9%98%BF%E5%8D%97B%26G%E6%B5%B7%E6%B4%8B%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC&z=15&output=embed" title="阿南B&G海洋センターの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="mapbox"><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E5%8D%97B%26G%E6%B5%B7%E6%B4%8B%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span>阿南B&amp;G海洋センター 体育館</span><b>Googleマップで開く</b></a><iframe data-src="https://www.google.com/maps?q=%E9%98%BF%E5%8D%97B%26G%E6%B5%B7%E6%B4%8B%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC&z=15&output=embed" title="阿南B&G海洋センターの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
 
     <div class="room" id="r-komatsushima" role="tabpanel" aria-labelledby="tb-komatsushima">
       <div class="info">
-        <div class="title"><h3>小松島フレッシュ体操教室</h3><span class="day">木曜</span></div>
+        <div class="title"><span class="day"><b>木</b>曜</span><h3>小松島フレッシュ体操教室</h3></div>
         <p class="addr">小松島市立体育館</p>
         <div class="slots">
           <div class="slot"><span class="t">19:00–20:00</span><span class="n">ジュニアクラス</span></div>
           <div class="slot"><span class="t">20:00–21:00</span><span class="n">バク転クラス</span></div>
         </div>
-        <div class="fee"><b>月3回</b><span>木曜開催・月謝はLINEでご案内します</span></div>
+        <div class="fee"><span class="when">木曜・月3回</span><a class="ask" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener">月謝・空き状況はLINEで確認 →</a></div>
       </div>
-      <div class="mapbox"><iframe data-src="https://www.google.com/maps?q=%E5%B0%8F%E6%9D%BE%E5%B3%B6%E5%B8%82%E7%AB%8B%E4%BD%93%E8%82%B2%E9%A4%A8&z=15&output=embed" title="小松島市立体育館の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="mapbox"><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%9D%BE%E5%B3%B6%E5%B8%82%E7%AB%8B%E4%BD%93%E8%82%B2%E9%A4%A8" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span>小松島市立体育館</span><b>Googleマップで開く</b></a><iframe data-src="https://www.google.com/maps?q=%E5%B0%8F%E6%9D%BE%E5%B3%B6%E5%B8%82%E7%AB%8B%E4%BD%93%E8%82%B2%E9%A4%A8&z=15&output=embed" title="小松島市立体育館の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
 
     <div class="room" id="r-yoshinogawa" role="tabpanel" aria-labelledby="tb-yoshinogawa">
       <div class="info">
-        <div class="title"><h3>吉野川ホップ体操教室</h3><span class="day">金曜</span></div>
+        <div class="title"><span class="day"><b>金</b>曜</span><h3>吉野川ホップ体操教室</h3></div>
         <p class="addr">吉野川市交流センター</p>
         <div class="slots">
           <div class="slot"><span class="t">16:00–16:50</span><span class="n">スタートクラス</span></div>
           <div class="slot"><span class="t">17:00–18:00</span><span class="n">ジュニアAクラス</span></div>
           <div class="slot"><span class="t">18:10–19:10</span><span class="n">ジュニアBクラス</span></div>
         </div>
-        <div class="fee"><b>5,000円／6,500円</b><span>スタート／ジュニア（月謝）・毎週金曜</span></div>
+        <div class="fee"><span class="when">毎週金曜</span><a class="ask" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener">月謝・空き状況はLINEで確認 →</a></div>
       </div>
-      <div class="mapbox"><iframe data-src="https://www.google.com/maps?q=%E5%90%89%E9%87%8E%E5%B7%9D%E5%B8%82%E4%BA%A4%E6%B5%81%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC&z=15&output=embed" title="吉野川市交流センターの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="mapbox"><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E5%90%89%E9%87%8E%E5%B7%9D%E5%B8%82%E4%BA%A4%E6%B5%81%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span>吉野川市交流センター</span><b>Googleマップで開く</b></a><iframe data-src="https://www.google.com/maps?q=%E5%90%89%E9%87%8E%E5%B7%9D%E5%B8%82%E4%BA%A4%E6%B5%81%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC&z=15&output=embed" title="吉野川市交流センターの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
 
     <div class="room" id="r-kamiita" role="tabpanel" aria-labelledby="tb-kamiita">
       <div class="info">
-        <div class="title"><h3>上板フレッシュ体操教室</h3><span class="day">日曜</span></div>
+        <div class="title"><span class="day"><b>日</b>曜</span><h3>上板フレッシュ体操教室</h3></div>
         <p class="addr">上板町立東光小学校 体育館</p>
         <div class="slots">
           <div class="slot"><span class="t">10:20–11:20</span><span class="n">Aクラス</span></div>
           <div class="slot"><span class="t">11:30–12:30</span><span class="n">Bクラス</span></div>
           <div class="slot"><span class="t">13:00–14:00</span><span class="n">バク転クラス</span></div>
         </div>
-        <div class="fee"><b>月3回</b><span>日曜開催・月謝はLINEでご案内します</span></div>
+        <div class="fee"><span class="when">日曜・月3回</span><a class="ask" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener">月謝・空き状況はLINEで確認 →</a></div>
       </div>
-      <div class="mapbox"><iframe data-src="https://www.google.com/maps?q=%E4%B8%8A%E6%9D%BF%E7%94%BA%E7%AB%8B%E6%9D%B1%E5%85%89%E5%B0%8F%E5%AD%A6%E6%A0%A1&z=15&output=embed" title="上板町立東光小学校の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="mapbox"><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E6%9D%BF%E7%94%BA%E7%AB%8B%E6%9D%B1%E5%85%89%E5%B0%8F%E5%AD%A6%E6%A0%A1" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span>上板町立東光小学校 体育館</span><b>Googleマップで開く</b></a><iframe data-src="https://www.google.com/maps?q=%E4%B8%8A%E6%9D%BF%E7%94%BA%E7%AB%8B%E6%9D%B1%E5%85%89%E5%B0%8F%E5%AD%A6%E6%A0%A1&z=15&output=embed" title="上板町立東光小学校の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
 
-    <div class="swap rv"><svg><use href="#i-swap"/></svg><p><b>どの教室でも振替OK。</b>お休みした週は、徳島県内の別の曜日・別の教室に振り替えて参加できます。</p></div>
+
+    <div class="swap"><svg><use href="#i-swap"/></svg><p><b>どの教室でも振替OK。</b>お休みした週は、徳島県内の別の曜日・別の教室に振り替えて参加できます。</p></div>
+    <div class="away">
+      <p class="away-h">県外の教室</p>
+      <div class="away-list">
+        <a href="yonago/"><b>米子タンブ体操教室</b><span>鳥取県米子市</span></a>
+        <a href="matsue/"><b>松江タンブ体操教室</b><span>島根県松江市</span></a>
+        <a href="itoshima/"><b>糸島アクロ体操教室</b><span>福岡県糸島市</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap teacher rv">
-    <div class="mono"><img src="logo.png" alt="" width="180" height="180"></div>
+<section class="teacher tint">
+  <div class="wrap">
+    <div class="mono"><img src="logo.png" alt="" width="240" height="240" loading="lazy"></div>
     <div>
       <p class="eyebrow">講師紹介</p>
       <p class="role">代表・アクロバット講師</p>
@@ -552,13 +620,26 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px}
   </div>
 </section>
 
+<section id="flow">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">無料体験の流れ</p><h2>はじめての方も、<br>3ステップで参加。</h2></div>
+    <ol class="flow">
+      <li style="--k:var(--lime)"><span class="fn">1</span><div><h3>公式LINEで予約</h3><p>友だち追加して、希望の教室・お子さまの学年を送るだけ。クラス選びもご相談ください。</p></div></li>
+      <li style="--k:var(--pink)"><span class="fn">2</span><div><h3>体験レッスンに参加</h3><p>動きやすい服装・タオル・飲み物を持って会場へ。見学だけの参加でも大丈夫です。</p></div></li>
+      <li style="--k:var(--orange)"><span class="fn">3</span><div><h3>気に入ったら入会</h3><p>入会の手続きや月謝は、LINEでご案内します。ご家庭でゆっくりご検討ください。</p></div></li>
+    </ol>
+    <div class="flow-cta"><a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a></div>
+  </div>
+</section>
+
 <section style="padding-top:0" id="faq">
   <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">よくある質問</p><h2>よくある質問</h2></div>
+    <div class="head"><h2>よくある質問</h2></div>
     <div class="faq">
       <details><summary>体操がはじめて・運動が苦手でも大丈夫ですか？</summary><p>大丈夫です。エアトランポリンやマットを使い、跳ぶ・転がる・支えるなどの基本から少しずつ進めます。初めての子も、自分のペースで楽しめます。</p></details>
       <details><summary>何歳から参加できますか？</summary><p>スタートクラスがある教室は満3歳から、ジュニアクラスは満5歳からが目安です。年齢や経験に合わせてクラスをご案内しますので、LINEでご相談ください。</p></details>
       <details><summary>バク転も習えますか？</summary><p>はい。クラスやレベルに応じて、ジャンプ・倒立・補助練習などを通して段階的に挑戦します。いきなり難しい技は行いません。</p></details>
+      <details><summary>月謝はいくらですか？</summary><p>教室やクラスによって異なります。公式LINEでお気軽にお問い合わせください。空き状況とあわせてご案内します。</p></details>
       <details><summary>休んだ場合の振替はありますか？</summary><p>はい。徳島県内の体操教室であれば、別の曜日・別の教室のクラスに振り替えて参加できます。</p></details>
       <details><summary>体験のときの持ち物は？</summary><p>動きやすい服装（Tシャツ・短パン・ジャージなど）、タオル、飲み物をお持ちください。</p></details>
       <details><summary>保護者は見学できますか？</summary><p>はい、見学できます。会場によって見学スペースに限りがある場合があります。</p></details>
@@ -569,10 +650,20 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px}
 </section>
 
 <section class="final">
-  <video data-auto muted playsinline loop preload="none" poster="t931.jpg" src="t931.mp4" aria-hidden="true"></video>
-  <div class="wrap in rv">
+  <div class="wall" aria-hidden="true">
+    <div class="reel">
+      <div class="col"><video data-auto muted playsinline loop preload="none" poster="run.jpg" src="run.mp4"></video></div>
+      <div class="col"><video data-auto muted playsinline loop preload="none" poster="done.jpg" src="done.mp4"></video></div>
+      <div class="col"><video data-auto muted playsinline loop preload="none" poster="girl.jpg" src="girl.mp4"></video></div>
+      <div class="col"><video data-auto muted playsinline loop preload="none" poster="cart.jpg" src="cart.mp4"></video></div>
+      <div class="col"><video data-auto muted playsinline loop preload="none" poster="dash.jpg" src="dash.mp4"></video></div>
+      <div class="col"><video data-auto muted playsinline loop preload="none" poster="leap.jpg" src="leap.mp4"></video></div>
+    </div>
+    <svg class="arcs" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="o" d="M-5.3 93.9L-0.8 95.3L3.7 96.6L8.3 97.7L13.0 98.7L17.7 99.5L22.4 100.1L27.2 100.6L31.9 101.0L36.7 101.2L41.5 101.2L46.3 101.1L51.1 100.8L55.9 100.3L60.6 99.7L65.3 99.0L70.0 98.0L74.6 97.0L79.2 95.8L83.7 94.4L88.2 92.9L92.5 91.2L96.8 89.4L96.8 89.4L92.7 91.7L88.5 93.7L84.1 95.6L79.6 97.2L75.1 98.7L70.4 100.0L65.7 101.1L61.0 102.0L56.2 102.7L51.3 103.3L46.4 103.6L41.6 103.8L36.7 103.7L31.8 103.5L26.9 103.1L22.1 102.4L17.3 101.6L12.6 100.5L8.0 99.3L3.4 97.8L-1.1 96.1L-5.3 93.9Z"/><path class="p" d="M44.3 104.5L47.9 104.4L51.4 104.2L54.9 103.9L58.4 103.5L61.9 103.0L65.4 102.4L68.8 101.8L72.3 101.0L75.7 100.2L79.0 99.3L82.4 98.4L85.7 97.3L89.0 96.2L92.2 95.0L95.4 93.7L98.5 92.3L101.7 90.9L104.7 89.4L107.7 87.8L110.7 86.2L113.6 84.4L116.4 82.7L116.4 82.7L113.8 84.9L111.1 86.9L108.3 88.8L105.3 90.6L102.3 92.4L99.3 94.0L96.1 95.5L92.9 96.9L89.7 98.2L86.4 99.4L83.0 100.5L79.6 101.4L76.2 102.3L72.7 103.0L69.2 103.7L65.7 104.2L62.1 104.6L58.6 104.8L55.0 105.0L51.4 105.0L47.9 104.9L44.3 104.5Z"/><path class="g" d="M81.4 95.3L82.5 95.0L83.6 94.6L84.7 94.3L85.8 93.9L86.8 93.6L87.9 93.2L88.9 92.8L90.0 92.4L91.0 92.0L92.1 91.6L93.1 91.2L94.2 90.8L95.2 90.3L96.2 89.9L97.2 89.4L98.3 89.0L99.3 88.5L100.3 88.0L101.3 87.5L102.3 87.1L103.3 86.6L104.2 86.0L104.2 86.0L103.5 87.0L102.6 87.7L101.7 88.5L100.8 89.1L99.9 89.8L98.9 90.4L97.9 90.9L96.9 91.5L95.9 92.0L94.9 92.4L93.8 92.8L92.7 93.2L91.6 93.6L90.5 93.9L89.4 94.1L88.3 94.4L87.2 94.6L86.1 94.8L84.9 95.0L83.8 95.1L82.6 95.3L81.4 95.3Z"/></svg>
+  </div>
+  <div class="wrap in">
     <p class="eyebrow">無料体験</p>
-    <h2>次の「できた！」は、<br><span>ここから。</span></h2>
+    <h2>次の「できた！」は、<br><mark>ここから。</mark></h2>
     <p class="lead">無料体験のご予約は公式LINEから。見学だけでも大歓迎です。</p>
     <a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a>
   </div>
@@ -580,41 +671,40 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px}
 
 <footer>
   <div class="wrap">
-    <div class="row"><img src="logo.png" alt="" width="46" height="46"><strong>sowers 体操教室</strong></div>
+    <div class="row"><img src="logo.png" alt="" width="56" height="56" loading="lazy"><strong>sowers 体操教室</strong></div>
     <span>徳島タンブ（論田）／北島ステップ／阿南ジャンプ／小松島フレッシュ／吉野川ホップ／上板フレッシュ</span>
-    <div class="links"><a href="https://www.instagram.com/sowersnohito/" target="_blank" rel="noopener">Instagram</a><a href="https://sowers-club-hp.vercel.app" target="_blank" rel="noopener">sowers sports club</a></div>
+    <div class="links"><a href="https://www.instagram.com/tokushima.taiso.kids/" target="_blank" rel="noopener">Instagram（@tokushima.taiso.kids）</a><a href="https://sowers-club-hp.vercel.app" target="_blank" rel="noopener">sowers sports club</a></div>
     <span>運営：sowers株式会社</span>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約</a></div>
+<div class="sticky hide" id="sticky"><a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約</a></div>
 </div>
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // header solid on scroll / sticky CTA hidden at hero & final
+  // ヘッダーの線と、下のLINEボタン（最初と最後の画面では隠す）
   var bar = document.getElementById('bar'), sticky = document.getElementById('sticky');
   var hero = document.getElementById('top'), fin = document.querySelector('.final');
   function onScroll(){
-    var y = window.scrollY || 0;
-    bar.classList.toggle('solid', y > 40);
-    var h = hero.offsetHeight * .6, fr = fin.getBoundingClientRect();
-    sticky.classList.toggle('hide', y < h || fr.top < window.innerHeight * .8);
+    var y = window.scrollY || 0, fr = fin.getBoundingClientRect();
+    bar.classList.toggle('solid', y > 10);
+    sticky.classList.toggle('hide', y < hero.offsetHeight * .7 || fr.top < window.innerHeight * .6);
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  // hero reel: each column cycles its playlist with a crossfade
-  document.querySelectorAll('.reel .col').forEach(function(col, ci){
-    var list = (col.getAttribute('data-clips') || '').split(',').filter(Boolean);
-    if (!list.length) return;
+  // ファーストビュー：列ごとに動画を順番に切り替える（見えている列だけ読み込む）
+  document.querySelectorAll('.reel .col[data-clips]').forEach(function(col, ci){
+    if (!col.offsetWidth) return;
+    var list = col.getAttribute('data-clips').split(',');
     var a = document.createElement('video'), b = document.createElement('video');
-    [a, b].forEach(function(v){ v.muted = true; v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload = 'auto'; v.setAttribute('aria-hidden','true'); col.appendChild(v); });
+    [a, b].forEach(function(v){ v.muted = true; v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload = 'auto'; col.appendChild(v); });
     var i = 0, cur = a, nxt = b;
-    cur.poster = list[i] + '.jpg'; cur.src = list[i] + '.mp4';
-    nxt.className = 'off';
+    cur.poster = list[0] + '.jpg'; nxt.className = 'off';
     if (reduce) return;
-    function queue(){ var j = (i + 1) % list.length; nxt.src = list[j] + '.mp4'; nxt.load(); }
+    cur.src = list[0] + '.mp4';
+    function queue(){ nxt.src = list[(i + 1) % list.length] + '.mp4'; nxt.load(); }
     function swap(){
       i = (i + 1) % list.length;
       var p = nxt.play(); if (p && p.catch) p.catch(function(){});
@@ -622,45 +712,50 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px}
       var t = cur; cur = nxt; nxt = t;
       setTimeout(queue, 900);
     }
-    cur.addEventListener('ended', swap); nxt.addEventListener('ended', swap);
-    setTimeout(function(){ var p = cur.play(); if (p && p.catch) p.catch(function(){}); }, ci * 450);
-    if (list.length > 1) queue(); else cur.loop = true;
+    a.addEventListener('ended', swap); b.addEventListener('ended', swap);
+    setTimeout(function(){ var p = cur.play(); if (p && p.catch) p.catch(function(){}); queue(); }, ci * 450);
   });
 
-  // tabs for classrooms (maps load on first open)
-  var tabs = document.querySelectorAll('.finder [role=tab]');
+  var rail = document.getElementById('rail');
+  document.querySelectorAll('.pn button').forEach(function(b){ b.addEventListener('click', function(){ rail.scrollBy({left: b.getAttribute('data-d') * 528, behavior: reduce ? 'auto' : 'smooth'}); }); });
+
+  // 教室の切り替え（地図は開いたときに読み込む）
+  var tabs = document.querySelectorAll('.tabs [role=tab]');
   function openRoom(btn){
-    tabs.forEach(function(t){ var on = t === btn; t.setAttribute('aria-selected', on); document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on); });
+    tabs.forEach(function(t){ var on = t === btn; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on); });
     var f = document.getElementById(btn.getAttribute('aria-controls')).querySelector('iframe[data-src]');
     if (f && !f.src) f.src = f.getAttribute('data-src');
   }
-  tabs.forEach(function(t){ t.addEventListener('click', function(){ openRoom(t); }); });
+  // 地図の埋め込みが止められる環境では、下の「Googleマップで開く」を見せる
+  document.addEventListener('securitypolicyviolation', function(e){
+    if (/frame|child|default/.test(e.violatedDirective || '')) document.querySelectorAll('.mapbox iframe').forEach(function(f){ f.remove(); });
+  });
+  tabs.forEach(function(t, n){
+    t.addEventListener('click', function(){ openRoom(t); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); var to = tabs[(n + d + tabs.length) % tabs.length]; openRoom(to); to.focus();
+    });
+  });
 
   var vids = document.querySelectorAll('video[data-auto]');
-  vids.forEach(function(v){ v.muted = true; v.playsInline = true; v.loop = true; });
-  var rvs = document.querySelectorAll('.rv'), words = document.querySelectorAll('.chapter .word');
+  vids.forEach(function(v){ v.muted = true; v.playsInline = true; });
   if (!('IntersectionObserver' in window)) { openRoom(tabs[0]); return; }
-
-  // first map when the finder approaches
-  var fo = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ openRoom(document.querySelector('.finder [aria-selected=true]')); fo.disconnect(); } }, {rootMargin:'300px'});
+  var fo = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ openRoom(document.querySelector('.tabs [aria-selected=true]')); fo.disconnect(); } }, {rootMargin:'300px'});
   fo.observe(document.getElementById('find'));
-
   if (reduce) return;
+
+  // 見えている動画だけ再生する
   var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      var v = e.target;
-      if (e.isIntersecting){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause();
-    });
-  }, {threshold: .2});
+    es.forEach(function(e){ var v = e.target; if (e.isIntersecting){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); });
+  }, {threshold:.15});
   vids.forEach(function(v){ io.observe(v); });
 
-  rvs.forEach(function(el){ el.classList.add('pre'); });
-  words.forEach(function(el){ el.classList.add('pre'); });
-  var ro = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.remove('pre'); ro.unobserve(e.target); } });
-  }, {threshold: 0, rootMargin: '0px 0px -8% 0px'});
-  rvs.forEach(function(el){ ro.observe(el); });
-  words.forEach(function(el){ ro.observe(el); });
+  // JUMP / ROLL / CHALLENGE の文字が、見えたときに一度だけ弾む
+  var wo = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('go'); wo.unobserve(e.target); } });
+  }, {threshold:.6});
+  document.querySelectorAll('.word').forEach(function(w){ wo.observe(w); });
 })();
 </script>
 <script>
