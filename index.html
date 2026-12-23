@@ -25,7 +25,7 @@
   要確認（確定次第差し替え）
   ・論田／上板のクラス時間（現行HPの表記を掲載中。マスタ上は要確認）
   ・月謝はHPに載せない運用（2026-06-27 木原ルール）→ 全教室「LINEで確認」に統一
-  ・公式LINE：教室一覧のボタンは各教室のLINE（各教室HPと同じリンク・2026-12-23）。上部・下部などの共通ボタンは論田 lin.ee/Q6KsIKI
+  ・公式LINE：リンクは教室一覧のボタンの6つだけ（各教室HPと同じリンク・2026-12-23）。「LINEで無料体験を予約」は教室を選ぶ画面を開き、そのリンクを使う
   ・映像は2026-07-04のレッスン素材と、木原さん提供の IMG_7279（顔はぼかし処理済み）
 -->
 <style>
@@ -276,6 +276,27 @@ footer .links a{padding-block:10px}
 .sticky.hide{transform:translateY(150%);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility 0s .3s}
 .sticky .btn{width:100%;min-height:52px;font-size:16px;box-shadow:0 0 0 4px #fff,0 14px 30px -8px rgba(23,33,11,.45)}
 
+/* 「LINEで無料体験を予約」を押すと出る、教室を選ぶ画面 */
+.pick{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:92vh;max-height:92svh;margin:0;padding:0;border:0;border-radius:30px 30px 0 0;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.pick:not([open]){display:none}
+.pick::backdrop{background:rgba(23,33,11,.55)}
+.pick[open]{animation:sheet .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheet{from{transform:translateY(60%);opacity:0}}
+.pick .in{padding:24px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.pick .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.pick h2{font-weight:900;font-size:clamp(19px,5.8vw,23px);line-height:1.4;outline:0}
+.pick .top p{font-size:14px;line-height:1.6;color:var(--sub);margin-top:2px}
+.pick .x{flex:none;width:44px;height:44px;margin:-4px -4px 0 0;padding:0;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(45deg,#0000 46%,var(--ink) 46% 54%,#0000 54%) center/18px 18px no-repeat,linear-gradient(-45deg,#0000 46%,var(--ink) 46% 54%,#0000 54%) center/18px 18px no-repeat,var(--tint)}
+.pick ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pick li a{display:flex;align-items:center;gap:14px;min-height:66px;padding:8px 16px 8px 9px;border-radius:33px;background:var(--tint);text-decoration:none;transition:background .15s}
+.pick li a:hover,.pick li a:active{background:var(--lime)}
+.pick .d{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--lime);font-family:var(--f-ja);font-size:24px;line-height:1}
+.pick li a:hover .d,.pick li a:active .d{background:#fff}
+.pick .n{flex:1;min-width:0;line-height:1.4}
+.pick .n b{display:block;font-weight:900;font-size:19px}
+.pick .n small{display:block;font-size:13px;color:var(--sub)}
+.pick li svg{flex:none;width:30px;height:30px;color:var(--line-green)}
+
 @media (max-width:899px){
   .bar nav a.n,.brand small{display:none}
   .about .wrap,.room,.points,.classes,.away-list,.flow{grid-template-columns:minmax(0,1fr)}
@@ -305,6 +326,12 @@ footer .links a{padding-block:10px}
   .chapter{--fh:60svh}
 }
 @media (min-width:900px) and (hover:hover){.pn{display:flex}.rail-hint{display:none}}
+@media (min-width:700px){
+  .pick{inset:0;margin:auto;width:min(700px,92vw);height:fit-content;border-radius:32px}
+  .pick .in{padding:32px}
+  .pick ul{grid-template-columns:1fr 1fr;gap:12px}
+  .pick h2{font-size:28px}
+}
 @media (min-width:900px){
   .final .reel{grid-template-columns:repeat(6,1fr);gap:8px}
   .final .reel .col:nth-child(n+4){display:block}
@@ -342,7 +369,7 @@ footer .links a{padding-block:10px}
 @media (max-width:899px){.chapter .arcs.d{display:none}}
 @supports not (height:1svh){.wall{--wh:300px}.chapter{--fh:440px}}
 @media (prefers-reduced-motion:reduce){
-  .ticker .track,.word.go .w{animation:none}
+  .ticker .track,.word.go .w,.pick[open]{animation:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -362,7 +389,7 @@ footer .links a{padding-block:10px}
     <a class="n" href="#find">教室を探す</a>
     <a class="n" href="#flow">体験の流れ</a>
     <a class="n" href="#faq">よくある質問</a>
-    <a class="mini" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener">無料体験</a>
+    <a class="mini" href="#find" data-pick aria-haspopup="dialog">無料体験</a>
   </nav>
 </header>
 
@@ -383,7 +410,7 @@ footer .links a{padding-block:10px}
     </h1>
     <p class="catch"><span>「できた！」の数だけ、</span><span><mark>強くなる。</mark></span></p>
     <div class="cta">
-      <a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a>
+      <a class="btn btn-line" href="#find" data-pick aria-haspopup="dialog"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a>
       <a class="btn btn-sub" href="#find">近くの教室を探す</a>
     </div>
     <ul class="facts"><li>徳島県内<b><em>6</em>教室</b></li><li>年齢は<b>満<em>3</em>歳〜</b></li><li>どの教室でも<b>振替OK</b></li><li>無料体験<b>受付中</b></li></ul>
@@ -630,7 +657,7 @@ footer .links a{padding-block:10px}
       <li style="--k:var(--pink)"><span class="fn">2</span><div><h3>体験レッスンに参加</h3><p>動きやすい服装・タオル・飲み物を持って会場へ。見学だけの参加でも大丈夫です。</p></div></li>
       <li style="--k:var(--orange)"><span class="fn">3</span><div><h3>気に入ったら入会</h3><p>入会の手続きや月謝は、LINEでご案内します。ご家庭でゆっくりご検討ください。</p></div></li>
     </ol>
-    <div class="flow-cta"><a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a></div>
+    <div class="flow-cta"><a class="btn btn-line" href="#find" data-pick aria-haspopup="dialog"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a></div>
   </div>
 </section>
 
@@ -667,7 +694,7 @@ footer .links a{padding-block:10px}
     <p class="eyebrow">無料体験</p>
     <h2>次の「できた！」は、<br><mark>ここから。</mark></h2>
     <p class="lead">無料体験のご予約は公式LINEから。見学だけでも大歓迎です。</p>
-    <a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a>
+    <a class="btn btn-line" href="#find" data-pick aria-haspopup="dialog"><svg><use href="#i-line"/></svg>LINEで無料体験を予約する</a>
   </div>
 </section>
 
@@ -680,7 +707,11 @@ footer .links a{padding-block:10px}
   </div>
 </footer>
 
-<div class="sticky hide" id="sticky"><a class="btn btn-line" href="https://lin.ee/Q6KsIKI" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINEで無料体験を予約</a></div>
+<div class="sticky hide" id="sticky"><a class="btn btn-line" href="#find" data-pick aria-haspopup="dialog"><svg><use href="#i-line"/></svg>LINEで無料体験を予約</a></div>
+<dialog class="pick" id="pick" aria-labelledby="pick-h"><div class="in">
+  <div class="top"><div><h2 id="pick-h" tabindex="-1" autofocus>どの地区で予約しますか？</h2><p>選ぶと、その教室の公式LINEが開きます。</p></div><button class="x" type="button" aria-label="閉じる"></button></div>
+  <ul></ul>
+</div></dialog>
 </div>
 <script>
 (function(){
@@ -740,6 +771,26 @@ footer .links a{padding-block:10px}
       e.preventDefault(); var to = tabs[(n + d + tabs.length) % tabs.length]; openRoom(to); to.focus();
     });
   });
+
+  // 「LINEで無料体験を予約」：教室を選んでから、その教室のLINEへ（リンクと曜日は教室一覧のものを使う）
+  var pick = document.getElementById('pick');
+  if (pick.showModal){
+    tabs.forEach(function(t){
+      var room = document.getElementById(t.getAttribute('aria-controls')), li = document.createElement('li'), a = document.createElement('a');
+      a.setAttribute('href', room.querySelector('.ask').getAttribute('href')); a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<span class="d"></span><span class="n"><b></b><small></small></span><svg aria-hidden="true"><use href="#i-line"/></svg>';
+      a.querySelector('.d').textContent = t.querySelector('small').textContent;
+      a.querySelector('b').textContent = t.firstChild.textContent;
+      a.querySelector('small').textContent = room.querySelector('h3').textContent;
+      li.appendChild(a); pick.querySelector('ul').appendChild(li);
+    });
+    document.querySelectorAll('[data-pick]').forEach(function(b){
+      b.addEventListener('click', function(e){ e.preventDefault(); pick.showModal(); pick.scrollTop = 0; document.documentElement.style.overflow = 'hidden'; });
+    });
+    function unlock(){ document.documentElement.style.overflow = ''; }
+    pick.addEventListener('close', unlock);
+    pick.addEventListener('click', function(e){ if (e.target === pick || e.target.closest('.x, li a')){ pick.close(); unlock(); } });
+  }
 
   var vids = document.querySelectorAll('video[data-auto]');
   vids.forEach(function(v){ v.muted = true; v.playsInline = true; });
